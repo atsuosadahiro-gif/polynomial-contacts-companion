@@ -1,0 +1,1720 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{12415A}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink} Integer orders at polynomial contacts}
+\fancyhead[R]{\small Preprint\quad / \quad 20 December 2026}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\dd}{\delta}
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\hd}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/pdf/#1}{arXiv:#1}}
+\hypersetup{pdftitle={Integer orders at polynomial contacts and moving support constraints},pdfauthor={Atsuo Sadahiro},pdfsubject={Approximation theory and moment problems},bookmarksnumbered=true}
+\newcommand{\division}[2]{\clearpage\phantomsection\pdfbookmark[0]{#1. #2}{division#1}\noindent{\color{ink}\large\bfseries Part #1\quad #2}\par\smallskip\hrule\medskip}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\small\color{ink} Approximation theory \quad / \quad Parametric optimization}\\[9pt]
+{\LARGE\bfseries\color{ink} Integer orders at polynomial contacts\\[4pt] and moving support constraints}\\[9pt]
+{\large Atsuo Sadahiro}\\[3pt]
+{\small 20 December 2026}
+\end{center}
+\begin{abstract}
+A linear perturbation of a support value can have a fractional leading exponent even for polynomial constraints. We prove that the exponent is an integer for compact semialgebraic sets locally described by finitely many one-sided or two-sided contacts in a full univariate polynomial space. A finite test using at most two polynomial directions determines the order. For a moment problem in which the negative support of a signed measure retreats by $s$, this test classifies the first coefficient of the excess total variation. We construct a family realizing every odd order $m+1\ge3$ and identify a second transition at the scale of $s$. A new contact produces a continuously differentiable value with a normalized curvature jump tending to $m(m-1)$. For even $m\ge4$, five adjustable masses suffice to prescribe the cutoff and cancel the cubic term. At fixed reduced functional, five changes are necessary for every sufficiently large prescribed baseline increase if the initial cubic is nonzero.
+\end{abstract}
+\noindent\textbf{Keywords.} Polynomial approximation, moment problems, support functions, semi-infinite optimization, signed measures.
+
+\pdfbookmark[0]{Introduction}{intro}\section*{Introduction}
+Suppose that the position of a support constraint and the masses of a measure both vary. Which perturbation determines the cost of matching the original moments? The question already has two scales in a family where only four polynomial coefficients remain free. We first explain the source of the exponents, then identify the additional information needed to locate a change of contact.
+
+\paragraph{Why the polynomial space matters.}
+On $[-1,1]$ require $x^4+A-tx^3\ge0$ with $0\le A,t\le1$. The largest value of $tx^3-x^4$ occurs at $3t/4$ and is $27t^4/256$. Optimizing over $t$ gives
+\[
+ \max(dt-A)=d^{4/3}\qquad(0<d<27/64).
+\]
+Now allow the lower powers, with all polynomial coefficients bounded by one in absolute value. The perturbation $x^2-x^3$ is feasible and achieves $d$, the upper bound from $A\ge0$ and $t\le1$. The two problems have the same unperturbed contact. The extra curvature changes the exponent.
+
+\clearpage
+\paragraph{From local inequalities to a support cost.}
+Theorem~\ref{main} gives an integer order whenever the perturbed support value leaves zero under the hypotheses of Section~1. The main step is to handle a direction that changes the constraints while giving zero objective gain. A second direction can then contribute at a different scale. The test uses the contact orders as input and examines Taylor coefficients of the directions only through degree four. The proof in Section~3 shows why a third direction cannot improve the order.
+
+For the application, $s$ is the distance by which the right endpoint of the negative support moves to the left. The light atoms have masses proportional to $s$ and their relative weights vary along $c+dv$. Theorem~\ref{bridge} relates the excess minimum total variation $\Delta$ to a polynomial support value $\Lambda$. In the family of Theorem~\ref{family}, $\Lambda(c+dv)\sim h d^{m+1}$ for even $m\ge2$. Theorem~\ref{face} gives the joint expansion
+\[
+ \Delta(s,c+dv)=s\Lambda(c+dv)+s^2\Psi(d/s)+o(s^2).
+\]
+At $d\asymp s^{1/(m+1)}$ the two displayed terms have comparable size. At $d\asymp s$ the first is negligible, but the coefficient of $s^2$ can still vary. Thus the first coefficient alone cannot predict when the limiting profile reaches its baseline $K$.
+
+\paragraph{What changes at the cutoff.}
+The four rays in Section~8 decide whether $\Psi$ reaches $K$. Near a positive finite cutoff $\tau_*$ we study the further displacement of the optimizer. When an extra lower contact becomes active, the value and slope agree across the join. The curvature changes because a new quadrature weight becomes nonzero. Theorem~\ref{jump} expresses the jump as a quotient of derivatives. Theorems~\ref{allorders} and~\ref{realize} determine the side from which its normalized value approaches the limit at the regular switches considered here.
+
+\paragraph{Why the mass count depends on the question.}
+Holding the reduced functional $\mathcal D$ fixed imposes three independent moment conditions on reciprocal mass changes. Four sites leave a line, and the cubic correction is quadratic along it. Prescribing an increase in $K$ can exhaust this freedom. Theorems~\ref{universal} and~\ref{minimum} give matching bounds for sufficiently large prescribed increases. The proof of sufficiency combines integer interval checks through order 120 with a large-order estimate starting at 120. Theorem~\ref{onset} quantifies the distinction in three examples.
+
+\paragraph{Notation by scale.}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule Parameter & Meaning & First use in the analysis\\\midrule
+$d$ & perturbation of the objective or mass ratios & Sections 1, 4\\
+$s$ & support displacement & Section 4\\
+$\tau=d/s$ & argument of the second profile & Section 7\\
+$\delta=\tau_*-\tau$ & signed distance from the cutoff & Section 9\\
+$x=\delta/\epsilon$ & position in the switching window & Section 14\\
+$q=(K_{\rm final}-K_0)/K_0$ & relative increase in the baseline & Section 23\\
+\bottomrule
+\end{tabular}
+\end{center}
+\division{I}{The integer exponent}
+\hd{A support value at a boundary}
+Let $\calP$ be the full real polynomial space of degree at most $n-1$. Let $\mathcal A\subset\calP$ be compact and semialgebraic, containing zero. There are finitely many distinct sites $i\in Z$ and local inequalities
+\[
+ H_i(u)+R_i(u)\ge0,\qquad R_i(u)=\epsilon_iR(i+\xi_i u)
+ = A_i+B_i u+C_i u^2+D_i u^3+Q_i u^4+\cdots .
+\]
+Here $\epsilon_i,\xi_i\in\{1,-1\}$. The range of $u$ is a fixed closed neighborhood of zero or a right half-neighborhood. Take $\xi_i=1$ in the two-sided case. Assume $H_i$ continuous, comparable to $|u|^{r_i}$, with positive integer $r_i$ even at two-sided sites. Every feasible $R$ satisfies these inequalities, and they suffice for all sufficiently small $R$ in coefficient norm. Shrinking the neighborhoods preserves the latter property. Missing Taylor coefficients are zero.
+
+Fix $S\subseteq Z$, positive $\lambda_i$ and a linear functional $T$. Write
+\[
+ E(R)=\sum_{i\in S}\lambda_i A_i(R),\qquad
+ L(d)=\max_{R\in\mathcal A}\{dT(R)-E(R)\},\qquad d\downarrow0 .
+\]
+Here and below a site outside $S$ always belongs to $Z$. The exponents will be independent of the positive weights $\lambda_i$. The leading constants can depend on them.
+
+\begin{theorem}\label{main}
+Either $L$ vanishes for all sufficiently small positive $d$, or $L(d)\sim c d^k$ for $0<c<\infty$ and an integer $k\ge1$. The least feasible score in Section~2 is $k$. If no score is feasible the first alternative holds.
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+Semialgebraic growth gives a rational exponent \cite[Lemma 2.2]{kim}. The question is what forces the exponent to be an integer. The perturbation literature includes second-order expansions for semi-infinite problems \cite{bc}, and fixed-direction analysis of optimal partitions for semidefinite programs \cite{hau}. Error bounds in terms of singularity degree \cite{sre} compare feasibility residuals and distances. Our target is the sharp order of a scalar optimum in a full polynomial space. The proof uses simultaneous interpolation below root multiplicities. In particular, it does not infer integrality from semialgebraicity.
+
+Section~4 applies the result to exact moment constraints. Signed polynomial certificates occur in minimal extrapolation \cite{dc}. Second subderivatives of the measure norm under curvature assumptions appear in \cite[Theorem 6.6]{ww}. The fixed-data endpoint problem in \cite{p1} concerns the order in the support displacement $s$. Here $d$ changes a vector of mass ratios, and $L(d)$ can be a coefficient of $s$. Section~5 computes this coefficient in a family of examples.
+
+\hd{A finite test}
+At each site give a nonzero polynomial $F$ a signed type $v_i$. Type zero means $A_i(F)>0$. Otherwise $|v_i|$ is the multiplicity of the root, and the sign is that of the first nonzero coefficient of $F_i$. Impose the indicated types simultaneously.
+\begin{center}
+\begin{tabular}{lll}
+\toprule Site & One direction & Two directions\\\midrule
+Two-sided in $S$ & $\pm1,\pm2$ & $\pm1,\pm2,+4$\\
+One-sided in $S$ & $\pm1$ & $\pm1,+2$\\
+Two-sided outside $S$ & $0$ & $0,\pm1,\pm2$\\
+One-sided outside $S$ & $0$ & $0,\pm1,+2$\\\bottomrule
+\end{tabular}
+\end{center}
+Record $r_i$ at a simple root if it is two-sided or has negative inward slope. Record $r_i/2$ at a two-sided negative double root. Record 1 elsewhere. Let $M$ and $m$ be the maxima on and off $S$ respectively, with empty maximum 1.
+
+\begin{enumerate}
+\item Require $T(F)>0$. Score the first column by $M$.
+\item Require $T(F)=0$ and a second polynomial $U$ with $T(U)>0$. Require $A_i(U)=0$ on $S$, and also $B_i(U)=0$ there for types $-2,+4$. Require $A_i(U)>0$ at all roots of $F$ outside $S$. Score the second column by $\max(2M,m+1)$.
+\end{enumerate}
+For each fixed pattern these are homogeneous linear equations and strict inequalities. By scaling each witness, impose a lower bound of one on its strict inequalities. For rational data a failed system $Af=0,\ Bf>0$ admits a certificate $A^\top y+B^\top z=0$, $0\ne z\ge0$. A successful system admits a rational witness. The search may grow exponentially in the number of sites.
+
+\paragraph{Sufficiency of the test.}
+Put $a_j(e)=e^{1-1/j}$ for $0<e<1$. A witness of score $k$ will give $T\gtrsim a_k(e)$ at cost $E=O(e)$. Taking $e$ a sufficiently small constant times $d^k$ gives $L(d)\gtrsim d^k$.
+
+The sum of root multiplicities of $F$ is at most $n-1$. We can independently prescribe its perturbation coefficients strictly below each multiplicity. Indeed the kernel consists of multiples of the product of the root factors with those multiplicities, so dimension counting proves surjectivity. A fixed linear right inverse keeps small prescriptions small. In particular there is a polynomial strictly positive in signed value at every site, obtained by perturbing $F$ at its zeros. Adding a sufficiently large fixed multiple of $e$ times this polynomial repairs violations of size $O(e)$ near the sites. Off these neighborhoods all constructed polynomials are taken small enough to preserve slack.
+
+A negative term $-Ct|u|^p$ against $h|u|^r$ costs at most $O(t^{r/(r-p)})$ for $p<r$ by scaling, and nothing for sufficiently small $t$ if $p\ge r$. This proves the claim for the first column using a small constant times $a_M(e)F$.
+
+For the second column let $x=a_k(e)$, $t=x^2/e$. Then $x/t\to0$, $t\le a_M(e)$ and $t\le a_m(x)$. Use $ctF+xU$ with fixed small $c>0$. At roots outside $S$ the strict margin of $xU$ covers the loss of $ctF$ by the preceding estimate. On $S$ simple roots and negative double roots are controlled by $M$ since $U$ vanishes to the required order. At positive double or fourth-order roots put $p=1$ or $2$, respectively. The perturbation there is bounded below by
+\[
+ c't|u|^{2p}-C x|u|^p\ge -C'x^2/t=-C'e .
+\]
+This proves sufficiency, including $k=2$ when $t=1$.
+
+\hd{Why two directions suffice}
+Write $K=\{A_i\ge0:i\in Z\}$ and $V=\{A_i=0:i\in S\}$. If $T\le0$ on $K\cap V$, finite generation of the polyhedral cone $K$ gives $dT-E\le0$ on $K$ for small $d$, testing both signs of lineality generators. Otherwise a positive direction in $K\cap V$ can be perturbed by the interpolation argument to have nonzero slopes at all sites of $S$ and strict values elsewhere. Hence at least one score exists.
+
+If a feasible point with $E=0$ has positive gain, then a score of one is available. At a two-sided site of $S$ the slope must vanish, and if $r_i>2$ the curvature cannot be negative. At a one-sided site with $r_i>1$ the slope cannot be negative. Keep two-sided slopes zero, perturb higher roots to positive curvature, open zero inward slopes and make outside values strict. All prescriptions are below the original multiplicities.
+
+In the remaining case take a sequence of positive objective values $dT(R)-E(R)>0$ as $d\to0$. Thus $E=o(T)$ and $E>0$. Subtract an interpolant of the values on $S$ to obtain $W\in V$, $R=W+O(E)$. With $t=\|W\|$ we have $E=o(t)$. Pass to a subsequence with $W/t\to F$ of norm one in $K\cap V$, $T(F)\ge0$. For now allow arbitrary multiplicities $q_i$ at $F$, putting $q_i=0$ at nonroots. Use the same record rule for $M$, assigning 1 also to higher roots. Then
+\[
+ t\lesssim a_M(E).
+\]
+At an adverse simple root use distance $E^{1/r_i}$ on the adverse side. At a two-sided negative double root add the two inequalities at opposite distances. Higher terms are absorbed by shrinking the fixed neighborhood. A record of one only requires boundedness.
+
+\paragraph{Directions giving gain immediately.}
+In $V$ impose the following conditions on $Y$ only at roots of $F$:
+\renewcommand{\labelitemi}{$\bullet$}\begin{itemize}
+\item outside $S$, require $A_i(Y)\ge0$;
+\item on $S$ at one-sided multiple roots require $B_i(Y)\ge0$;
+\item on $S$ at two-sided multiple roots require $B_i(Y)=0$ and, if $q_i\ge3$, $C_i(Y)\ge0$.
+\end{itemize}
+If $T(Y)>0$ is possible, make the inequalities strict by interpolation and add a small positive multiple of $Y$ to $F$. This produces a first-column score at most $M$, matching $T(R)\lesssim a_M(E)$.
+
+Otherwise $T(F)=0$, and independence of the prescribed coordinates gives on $V$
+\[
+ T=\sum_i g_i-\sum_{h\in P}\rho_h A_h,\qquad
+ g_i=\beta_i B_i-\gamma_i C_i .
+\]
+Here $P$ consists of some outside roots, $\rho_h>0$, and the first sum runs over multiple roots in $S$. At one-sided sites $\beta_i\le0,\ \gamma_i=0$. At two-sided sites $\gamma_i\ge0$, with equality for $q_i=2$. Indeed free coordinates must have zero coefficient and nonnegative coordinates must have nonpositive coefficient. Some $g_i$ is nonzero by positivity on a direction in $K\cap V$. Call these nonzero terms gain sites. Define $\ell_i=r_i/2$ for $\gamma_i>0$, and $\ell_i=r_i$ otherwise, at gain sites only. Let $L_0=\min\ell_i$ and now let $m$ be the maximum record on $P$ only.
+
+A first-column score at most $\max(M,L_0)$ is always available. At a minimizing gain site perturb the curvature negatively with zero slope if $\gamma_i>0$. Otherwise perturb the slope for positive gain. Make all other inequalities in the preceding list strict by smaller perturbations, retaining the other slope equalities. The new cost at the chosen site has record $\ell_i$.
+
+\paragraph{Controlling cancellation.}
+Write $X=\max_i(g_i(W))_+$. Since $R-W=O(E)$,
+\[
+ T(R)+\sum_i(-g_i(W))_++\sum_{h\in P}\rho_h A_h(R)
+ =\sum_i(g_i(W))_++O(E).
+\]
+Consequently $E=o(X)$, $T(R)\lesssim X$, $|g_i(W)|\lesssim X$, $A_h(R)\lesssim X$ on $P$, and $X\lesssim t$. Repeating the record estimate on $P$ gives $t\lesssim a_m(X)$, with $a_j$ extended to positive arguments. No lower comparison of $T(R)$ to $X$ is required.
+
+We claim
+\begin{equation}\label{master}
+ X\lesssim a_{L_0}(E)+\sqrt{Et}.
+\end{equation}
+At a maximizing slope-only term, use the adverse side at distance $w=\min(E^{1/r_i},\sqrt{E/t})$ in $Xw\lesssim E+w^{r_i}+tw^2$. At any site with $\gamma_i>0$, suppress indices and take coefficients of $W$. Adding the two sides and estimating the odd part at distances $w,2w$ gives
+\begin{align}
+ C_-&\lesssim E/w^2+w^{r_i-2}+tw^2,\nonumber\\
+ |B|+|D|w^2&\lesssim E/w+w^{r_i-1}+C_+ w+tw^3 .\label{odd}
+\end{align}
+Indeed the two estimates for $B+Dv^2$ at $v=w,2w$ separate $B$ and $D$. If this term maximizes gain, $C_+\lesssim |B|$. Absorb $|B|w$ and take $w=\min(E^{1/r_i},(E/t)^{1/4})$ to obtain \eqref{master}.
+
+\paragraph{When improvement is impossible.}
+Consider any of the following obstructions at a gain site:
+\begin{enumerate}
+\item a one-sided negative double root;
+\item $\gamma_i>0$ and a triple root;
+\item $\gamma_i>0$ and a negative fourth-order root.
+\end{enumerate}
+Put $p=1$ in the first case and $p=2$ otherwise. For $w=E^{1/r_i}$ all three give
+\begin{equation}\label{block}
+ tw^{2p}\lesssim E+Xw^p .
+\end{equation}
+The first follows from $|B|\lesssim X$. In the second, $|C|\lesssim X+|B|$ and $|D|\gtrsim t$ in \eqref{odd}. Absorbing the terms in $|B|w$ and $tw^3$ gives $tw^3\lesssim E+Xw^2$, which suffices. In the third, terms of order four and higher sum to at most $-ctv^4$ at small distances $v$. Thus the $tw^3$ term in \eqref{odd} may be dropped, giving $|B|\lesssim E/w+Xw$. Adding the two sides proves \eqref{block}.
+
+Square \eqref{master} and use \eqref{block} with $E/w^p=a_{\ell_i}(E)\le a_{L_0}(E)$. Then $X^2\lesssim a_{L_0}(E)^2+Xa_{L_0}(E)$, hence $X\lesssim a_{L_0}(E)$. Combined with the bound on $t$, this matches the first-column construction. The same conclusion holds if all gain sites are two-sided negative double roots, by testing the adverse slope directly and dropping the negative quadratic remainder.
+
+\paragraph{The remaining case.}
+There is no obstruction and some gain site is either a slope term at a positive double or higher root, or a curvature term at a positive fourth-order or higher root. Applying $t\lesssim a_M(E)$ and $t\lesssim a_m(X)$ separately in \eqref{master} gives
+\[
+ X\lesssim a_{L_0}(E)+\min\{a_{2M}(E),a_{m+1}(E)\}.
+\]
+For the second estimate, when the square root dominates, square and divide by $X^{1-1/m}$. Together with $T(R)\lesssim t$ the bound corresponds to score
+\[
+ \min\{\max(M,L_0),\ \max(2M,m+1)\}.
+\]
+We need only produce the second-column witness when its score is strictly smaller.
+
+Perturb $F$ with $T(F)=0$ preserved. Outside $S$ open all zero values except on $P$. At $P$ keep values zero, give one-sided multiple roots positive slopes and two-sided roots of order at least three positive curvature with zero slope. On $S$, open one-sided zero slopes unless their coefficient is negative, in which case retain zero slope and ensure positive curvature. On $S$ keep two-sided multiple-root slopes zero. At two-sided roots of order at least three with $\gamma_i=0$ give positive curvature. Where $\gamma_i>0$, keep the quadratic and cubic coefficients zero and ensure positive fourth coefficient. This is possible because the obstructions are absent. Each prescribed change lies strictly below the original multiplicity. This leaves precisely allowed second-column types and does not increase either record maximum.
+
+Choose one of the gain sites described at the start of this case. For a slope gain set $B_i(U)$ to the sign of its coefficient in $T$. For a curvature gain set $C_i(U)=-1$ and $B_i(U)=0$. At $P$ give sufficiently small strictly positive values. Set the other coefficients below the original multiplicities to zero. This gives $T(U)>0$ and all required equalities. This completes the construction.
+
+\paragraph{Conclusion.}
+Let $k$ be the least feasible score. If $T(R)/a_k(E)$ were unbounded along positive scores with $d\to0$, take a sequence with ratio tending to infinity and apply the preceding subsequence argument. Each resulting bound corresponds to a feasible score at least $k$, a contradiction. Maximizing $Cd E^{1-1/k}-E$ gives $O(d^k)$, with the case $k=1$ immediate. Section~2 gives the reverse estimate. The graph of $L$ is semialgebraic by quantifier elimination. The growth dichotomy now gives a positive finite leading coefficient. This proves Theorem~\ref{main}.
+
+\division{II}{Moving support and the two scales}
+\hd{A coefficient for a moving support constraint}
+Let $[l,r]$ be fixed. Prescribe all moments through degree $D$ of
+\[
+ \mu_{s,c}=\sum_{i\in J}\sigma_i m_i\delta_i+
+ s\sum_{j\in L}\sigma_j c_j\delta_j,
+\]
+where the sites are distinct, $m_i>0$ are fixed, $c_j\ge0$ are bounded and $\sigma_i=\pm1$. Here $L$ denotes a set of light sites. The rightmost negative site $b>l$ belongs to $J$ and has absolute mass $B$. Assume a nonconstant polynomial $p$ of degree at most $D$ satisfies $|p|\le1$ on the interval, $p(i)=\sigma_i$ at every site and $p'(b)=0$. Integrating $p$ proves that the given measure has minimum total variation. Write $\Delta(s,c)$ for the extra minimum total variation when the negative part must be supported in $[l,b-s]$, preserving the prescribed moments for each $s,c$.
+
+Let $\mathcal Q$ consist of polynomials of degree at most $D$ with $q\le1$ throughout, $q\ge-1$ on $[l,b]$ and $q(i)=\sigma_i$ on $J$. Define
+\[
+ \Phi_c(q)=-Bq'(b)-\sum_{j\in L}c_j(1-\sigma_j q(j)),\qquad
+ \Lambda(c)=\max_{\mathcal Q}\Phi_c .
+\]
+Assume $\Lambda(0)>0$. In particular $\mathcal Q$ contains a polynomial with negative derivative at $b$.
+
+\begin{theorem}\label{bridge}
+Uniformly over bounded nonnegative $c$,
+\[
+ \Delta(s,c)=s\Lambda(c)+O(s^2),\qquad
+ \Delta(s,c)\asymp s^2+s\Lambda(c).
+\]
+If $\Lambda(c_*)=0$, $c_*+dv\ge0$ and $\Lambda(c_*+dv)>0$ for all small $d>0$, then $\Lambda(c_*+dv)\sim C d^k$ with $k$ given by Theorem~\ref{main}. Thus along this ray the two terms balance at $d\asymp s^{1/k}$.
+\end{theorem}
+
+\paragraph{Reduction and a strict auxiliary polynomial.}
+Put $I=(J\cap(l,r))\setminus\{b\}$ and
+$G(x)=\prod_{j\in J}(x-j)\prod_{i\in I}(x-i)$.
+Every $q\in\mathcal Q$ has the form $p+GR$ by interior stationarity. The negative derivative available at $b$ implies $\deg G\le D$. At each applicable contact of $p$ divide the slack inequality by $|G|$ and extend continuously. The sign of $G$ is fixed on the punctured local domain. Only sites with zero extended slack remain, with positive integer orders reduced by the multiplicity of $G$. A lower contact at $b$ uses the left side only. Boundedness on a fixed left interval gives compactness in coefficients. The set is semialgebraic by quantifier elimination.
+
+A nonzero feasible $R$ with negative derivative of $p+GR$ at $b$ supplies a nonzero member of $K$. Perturb its zero values strictly inward by interpolation. A small positive multiple then gives $q_0\in\mathcal Q$ with strict slack away from $J$, and slack bounded below by a positive constant times the squared distance at $I$ and the distance at the other heavy sites, on the applicable sides. At a zero of $G$ with positive extended slack no adjustment is needed. The reason is that $q_0-p$ vanishes to at least the multiplicity of $G$ there. More explicitly, at heavy sites the relevant slack is $|G|$ times an extended function bounded away from zero. At all other applicable contacts strictness follows from the signed perturbation. Taking its coefficient small preserves all remaining inequalities by compactness. The same strict direction shows that the negative of the linear functional $R\mapsto\Phi_{c_*}(p+GR)$ is nonnegative on $K$, by approximation and scaling. Polyhedral duality represents it as $E$ in Section~1. The perturbation coefficient is $T(R)=\sum_{j\in L}v_j\sigma_j G(j)R(j)$. This proves the assertion about $\Lambda$.
+
+\begin{lemma}\label{repair}
+Suppose $g\ge0$ on a fixed neighborhood of zero with uniformly bounded derivatives through order four, including its value. With $a=g(0)$,
+\[
+ g(u)-a-g'(0)u\ge-C\sqrt a\,u^2 .
+\]
+On a right half-neighborhood the corresponding estimate without subtracting the linear term is $g(u)-a\ge-C\sqrt a\,u$.
+\end{lemma}
+\begin{proof}
+The one-sided assertion follows by testing at $\sqrt a$ to bound $g'(0)$ below, then using Taylor's formula up to that distance and nonnegativity beyond it. Large $a$ is harmless by bounded derivatives. The zero case is immediate. In the two-sided case $|g'(0)|\lesssim\sqrt a$. Put $h=a^{1/4}$, $A=g''(0)/2$, $B_3=g'''(0)/6$, $R=\max(h,\sqrt{A_+})$. Testing at $\pm h$ gives $A\ge-Ch^2$. At $\pm v$,
+\[
+ |g'(0)+B_3v^2|\le a/v+A_+v+Cv^3 .
+\]
+Use $v=R,R/2$ and subtract to get $|B_3|\lesssim R$, then $v=h^2/R$ to get $|g'(0)|\lesssim h^2R$. For $R$ bounded away from zero the earlier bounds suffice. For $|u|\ge cR$ use nonnegativity and the last derivative estimate. At smaller distances divide the remainder by $u^2$. It is $A+B_3u+O(u^2)$, bounded below by $-Ch^2$ if $R=h$ and nonnegative for sufficiently small fixed $c$ if $A=R^2>h^2$.
+\end{proof}
+
+\begin{proof}[Proof of the uniform estimates]
+Write $t=b-s$. The dual maximum is the integral against $\mu_{s,c}$ over polynomials $P\le1$ throughout and $P\ge-1$ on $[l,t]$, without interpolation constraints. Indeed the unit ball of attainable moment vectors is the convex hull of $(1,x,\ldots,x^D)$ on the full interval and its negative on $[l,t]$. It contains zero in its interior by a Vandermonde basis on a fixed left interval. Polarity proves the assertion and compactness gives attainment. All dual derivatives are uniformly bounded since $[l,t]$ contains the fixed interval $[l,(l+b)/2]$ for small $s$. Throughout, the constants may depend on the nodes, degree, heavy masses and a fixed upper bound for the light coefficients. No positive lower bound on a light coefficient is used.
+
+For the lower bound take a maximizer $q$ of $\Phi_c$. Fix a polynomial $H$ taking value one at $b$, zero at other heavy sites and with zero derivatives on $I$, by Hermite interpolation. Put
+\[
+ v=q+(-1-q(t))H/H(t).
+\]
+The correction is $O(s)$ and $v(t)=-1$. Near $t$ on its left, compare with $q(x+s)$, equal there at $t$ with derivative difference $O(s)$. The lower violation is $O(s)(t-x)$. At $I$ violations are $O(s)|x-i|^2$, and at other heavy endpoints $O(s)|x-i|$. Elsewhere they are $O(s)$. For $x\le t$ near $b$ the auxiliary slack is at least $c_0(b-x)\ge c_0(t-x)$. On the rest of this neighborhood the upper constraint has fixed slack, by the common value at $b$ and uniform derivative bounds. Thus $(1-K_0s)v+K_0s q_0$ is feasible for a sufficiently large fixed $K_0$, also when $b=r$. At $b$ its value is $-1+s q'(b)+O(s^2)$. Other heavy values are unchanged and light values change by $O(s)$. Integration proves the lower estimate.
+
+For the reverse bound take a dual maximizer $P$. Set $D_i=1-\sigma_iP(i)$ for $i\in J\setminus\{b\}$, $D_b=1+P(t)$, and $D_*=\sum_J D_i$. These are nonnegative for small $s$. Taylor expansion gives
+\[
+ 0\le\Delta=s\Phi_c(P)-\sum_J m_iD_i+O(s^2).
+\]
+Thus $D_*=O(s)$. At $I$, $|P'(i)|\lesssim\sqrt{D_i}$ by two-sided testing. Correct $P$ by Hermite interpolation to a polynomial $W$ with all heavy values exact and derivatives zero on $I$. The change is $O(\eta)$ in coefficients, $\eta=s+\sqrt{D_*}$. At $I$, apply Lemma~\ref{repair} to $1-\sigma_iP(i+u)$ and Taylor expand the correction. The remaining violation is $O(\eta)u^2$. At $b$ compare $1+W(b-u)$ with $1+P(t-u)-D_b$ and use the one-sided lemma. The difference is $O(\eta)u$ because it vanishes at zero and the derivatives differ by $O(\eta)$. The same argument without translation works at the other heavy endpoints. Away from these neighborhoods the violation is $O(\eta)$. Mixing in $O(\eta)$ of $q_0$ gives a member of $\mathcal Q$, whence
+\[
+ \Delta\le s\Lambda(c)+O(s^2)+Cs\sqrt{D_*}-(\min_J m_i)D_*
+ \le s\Lambda(c)+O(s^2).
+\]
+
+For the quadratic floor, any sequence of optimal positive and negative parts has weakly convergent subsequences by bounded mass. Their total integrated slack against $1-p$ and $1+p$ is $\Delta=O(s)$. Limits are concentrated on the respective contacts of $p$. There are at most $D+1$ contacts by Rolle's theorem applied to interior extrema. Vandermonde independence identifies the limits with the heavy atoms. This holds for every sequence of bounded light coefficients as $s\to0$, so uniformly at least $B/2$ negative mass remains in a fixed small neighborhood of $b$. A quadratic contact gives the floor immediately.
+
+For higher order at $b$, denote the contact orders by $e_i$. As in the fixed-data argument \cite{p1}, take
+\[
+ H(x)=\pm(x-b)\prod_{i\ne b}(x-i)^{\lceil e_i/2\rceil}
+\]
+over all other contacts, oriented positively just left of $b$. Its degree is at most $D$ since $\sum(e_i-1)\le D-1$, at most two simple endpoints contribute extra powers and at least one power is saved at $b$. Its integral is zero by moment matching. On the positive side $H^2\lesssim1-p$, and away from the selected neighborhood on the negative side $H^2\lesssim1+p$. The negative mass in that neighborhood contributes at least a constant times $s$ in absolute value. Cauchy--Schwarz on the remaining terms yields $s\lesssim\sqrt\Delta$. Combining the floor with the uniform expansion proves the comparison.
+\end{proof}
+
+\paragraph{A flat endpoint check.}
+On $[0,1]$ take odd $D\ge3$, $\mu=sc\delta_0-\delta_1$ and $p=-1+2(1-x)^D$. The endpoint $b=1$ has order $D$. For $t=1-s$ the cut dual maximizer can be taken as $-T_D(2x/t-1)$, with $T_D$ the Chebyshev polynomial. Indeed it is feasible beyond $t$ and attains one at zero. Interpolation at the $D+1$ Chebyshev extrema on $[0,t]$ gives the extrapolation bound at one, since the Lagrange weights there alternate in sign. Thus for every $c\ge0$,
+\[
+ \Delta=T_D(2/t-1)-1=2D^2 s+\tfrac23D^2(D^2+2)s^2+O(s^3).
+\]
+The expansion follows by differentiating the Chebyshev recurrence at one. It includes the vanishing light mass case.
+
+\hd{An odd-order family requiring two directions}
+The construction uses prescribed alternating extrema, related to the critical-value problem discussed by Douady and Sentenac in \cite[Appendix A]{mt}. We give the existence argument because our multiplicities and endpoint conditions are specific. The two-node computation uses the classical idea of exact quadrature on cubics \cite[Section 3.5(v)]{nist}. For the principal-representation viewpoint see \cite[Lemma 2.1]{ds}. The step requiring a separate argument here is feasibility of the interpolant on the entire interval.
+
+\begin{theorem}\label{family}
+For every even $m\ge2$ the setting of Theorem~\ref{bridge} admits a ray with four free polynomial coefficients and $\Lambda(c+dv)\sim h d^{m+1}$, $h>0$. The best one-direction score is $m+3$. The optimum is unique for all sufficiently small positive $d$.
+\end{theorem}
+\begin{proof}
+Take $N=2m+3$ interior sites $a_1<\cdots<a_N$ on $[0,r]$, normalized by $a_2=1$. Put $u=a_3$, $b=a_N$. Choose $p$ of degree $4m+4$ with
+\[
+ p'(x)=C x^{m+2}(x-1)^{m-2}\prod_{j=1}^N(x-a_j),\quad C>0,\qquad
+ p(0)=p(r)=1,\quad p(a_j)=(-1)^j .
+\]
+For existence first fix the right endpoint at one and replace the distinguished factor by $(x-a_2)^{m-2}$. Send the simplex of interval lengths to the normalized integrals of the absolute derivative over the respective intervals. The resulting continuous map $f$ preserves every face. For the uniform vector $y$ take a Brouwer fixed point of $x\mapsto\Pi(x+y-f(x))$ with $\Pi$ Euclidean projection onto the simplex. On the positive coordinates of $x$, $y_i-f_i(x)$ equals its maximum by the projection inequality. On any zero coordinate it is positive, which would make the sum positive. Thus all coordinates are positive and $f(x)=y$. Scale the derivative and then the horizontal coordinate as required.
+
+Take light sites $0,1,u,r$ and all remaining interior sites heavy, with signs from $p$. Put
+\[
+ V(x)=(b-x)\prod_{j\in J\setminus\{b\}}(x-j)^2,\quad q=p+VR,\quad
+ k_i=-p(i)V(i).
+\]
+Here $\deg V=4m+1$, so $R$ ranges over cubics subject to feasibility. For the Lagrange basis $l_i$ at the four light sites set
+\[
+ H_b=\frac1{2l_0(b)},\quad B=\frac{H_b}{-V'(b)},\quad
+ c_i=\frac{H_b l_i(b)-\mathbf1_{i=0}}{k_i},\quad
+ v_i=-\frac{l_i'(0)+\mathbf1_{i=1}}{k_i}.
+\]
+The signs of $l_i(b)$ are $+,-,+,+$ and those of $k_i$ are $-,-,+,+$. Hence $B,c_i>0$. Give all other heavy sites unit mass. Interpolation gives
+\[
+ \Phi_{c+dv}(q)=R(0)+d\{R'(0)+R(1)\}.
+\]
+At $d=0$ the maximum is zero. A positive value below also implies $\Lambda(0)>0$ by dropping the light penalties.
+
+Put $H=(1-p)/V$ near zero and one. Then $H(x)\sim h_0x^{m+3}$ at zero and $H(1+w)\sim hw^m$, with both coefficients positive. Write $z<y$ for the roots of
+\[
+ X^2-\frac{1-d}{1-3d}X+\frac{d}{1-3d}=0,\qquad
+ \beta=\frac{2d-(1+d)z}{y-z},\qquad\alpha=1+d-\beta .
+\]
+We have $z=d+O(d^2)$, $y=1+d+O(d^2)$, $\beta=d+O(d^2)$ and $\alpha\to1$. The moments $(1+d,2d,d,d)$ satisfy the recurrence of the quadratic. Thus the objective equals $\alpha R(z)+\beta R(y)$ on every cubic and is at most $\alpha H(z)+\beta H(y)$.
+
+Let $R_d$ interpolate $H,H'$ at both points. In coefficients,
+\[
+ d^{1-m}R_d(x)\longrightarrow mh x^2(x-1),
+\]
+since the rescaled Hermite data tend to zero except for the derivative at the second site, which tends to $mh$. Near zero $H''\ge0$ and $R_d''<0$, so tangency gives feasibility there. Near one, on bounded $v$ intervals,
+\[
+ d^{-m}(H-R_d)(1+dv)\longrightarrow h(v^m-mv+m-1)
+\]
+in $C^2$, by tangency at $y$ and $R_d''=O(d^{m-1})$. The limit is strictly positive except at one and strictly convex near one. The exact double contact at $(y-1)/d$ therefore gives nonnegativity on each such interval for small $d$. For $|w|\ge Kd$ in a fixed neighborhood, $H(1+w)\gtrsim |w|^m$ dominates $|R_d(1+w)|\lesssim d^m+d^{m-1}|w|$ when $K$ is large.
+
+Near $u$ and to the left of $b$ the perturbation $VR_d$ is positive away from $b$, and near $r$ it is negative. Other heavy contacts retain their quadratic slack by the squared factors in $V$. Compactness handles the remainder. Hence
+\[
+ \boxed{\Lambda(c+dv)=\alpha H(z)+\beta H(y)\sim h d^{m+1}.}
+\]
+Equality forces tangency at both sites, giving uniqueness. For a fixed first-column witness $U$, $U(0)=0$, $U(1)\le0$, and positive gain forces $U'(0)>0$. Thus the record at zero is $m+3$. It is attained by $U=x(x-1)^2-\varepsilon x^2$ for sufficiently small positive $\varepsilon$. The leading cubic $x^2(x-1)$ itself has zero gain. To see the second score directly, take
+\[
+ F(x)=x^2(x-1),\qquad U(x)=x-\tfrac32x^2 .
+\]
+At zero the signed polynomial $-F$ has a positive double root, so $M=1$. At one the root is simple and two-sided, with record $m$. The signed values of $F$ at $u,r$ are strictly positive. Now $U(0)=0$, $-U(1)=1/2$ and $T(U)=1/2$. Hence the second column gives $\max(2,m+1)=m+1$, in agreement with the quadrature calculation.
+\end{proof}
+
+\paragraph{Checks and scope.}
+For $m=2,4,6$ the respective degrees are $12,20,28$. The accompanying interval checks enclose $h$ near $131.3790263,\ 7.951273686,\ 0.2282535117$ respectively, and test global feasibility at $d=10^{-4},10^{-6},10^{-8}$. The proof of Theorem~\ref{family} does not use these numerical checks. The next section sharpens Theorem~\ref{bridge} for this family.
+
+\hd{The second coefficient in the two-node family}
+
+For the family just constructed, the coefficient of $s^2$ can be identified even where the two terms in Theorem~\ref{bridge} balance. Use the notation of Section~5 and set $I=J\setminus\{b\}$, $\kappa_i=-\sigma_i p''(i)>0$ for $i\in I$. For each such $i$ let $L_i$ vanish on $J$ and on the four light sites, with $L_i'(j)=\mathbf1_{i=j}$ on $I$. These conditions number $4m+5=D+1$ and determine a unique polynomial of degree at most $D$. Put
+\[
+ a_i=-B L_i'(b),\qquad
+ K=\frac{B}{2}p''(b)+\frac12\sum_{i\in I}\kappa_i a_i^2>0 .
+\]
+
+\begin{theorem}\label{sharp}
+In Theorem~\ref{family}, along every path with $d\downarrow0$ and $s/d\to0$,
+\[
+ \Delta(s,c+dv)=s\Lambda(c+dv)+Ks^2+o(s^2).
+\]
+In particular, if $d=\tau s^{1/(m+1)}$ for fixed $\tau>0$, then $\Delta/s^2\to K+h\tau^{m+1}$.
+\end{theorem}
+
+\begin{proof}
+Use $t=b-s$ and abbreviate $\Phi=\Phi_{c+dv}$ and $\Lambda=\Lambda(c+dv)$. Let $P$ maximize the cut dual. The two estimates in the proof of Theorem~\ref{bridge} give
+\[
+ (\min_J m_i)D_*\le C(s^2+s\sqrt{D_*}),\qquad D_*=O(s^2).
+\]
+Thus $P'(i)=O(s)$ on $I$. By Taylor expansion, with the deficits of Section~4,
+\begin{equation}\label{cost2}
+ \Delta=s\Phi(P)+\tfrac12 Bs^2P''(b)-B D_b-\sum_{i\in I}D_i+O(s^3).
+\end{equation}
+The heavy masses on $I$ equal one. The same identity holds for the objective excess of any uniformly bounded cut-dual candidate.
+
+\paragraph{Selecting the limiting polynomial.}
+Write $P=p+VR+W$ with $R$ cubic. Interpolate $W$ with zero light values, heavy values $(P-p)|_J$ and heavy slopes $P'(i)$ on $I$. This is possible by the same count defining $L_i$, and $\|W\|=O(s)$ since $1+P(b)=O(s)$. The residual is divisible by $V$. Hence
+\[
+ \Phi(P)=R(0)+d(R'(0)+R(1))+O(s).
+\]
+Here $R(0)\le0$ by the light constraint at zero, and \eqref{cost2} gives $\Phi(P)\ge-O(s)$. Every subsequential limit $R_*$ therefore has $R_*(0)=0$ and $R_*'(0)+R_*(1)\ge0$, the latter using $s/d\to0$. The limiting polynomial belongs to $\mathcal Q$. The bounds $R_*\le H$ near zero and one force $R_*'(0)\le0$ and $R_*(1)\le0$. Both vanish, and then $R_*'(1)=0$. Two double zeros force $R_*=0$. Thus $P\to p$ in coefficients. Section~7 treats bounded ratios $d/s$, where this selection argument need not apply.
+
+\paragraph{Upper estimate.}
+We now have $1+P(b)=D_b+sP'(b)+O(s^2)=o(s)$ since $p'(b)=0$. Consequently
+\[
+ W=\sum_{i\in I} P'(i)L_i+o(s).
+\]
+At the nodes $z,y$ of Section~5, $R\le H-W/V$. Since $W$ vanishes at zero and one and its coefficients are $O(s)$, both corrections are $O(sd)$. The positive two-node formula implies
+\[
+ \Phi(P)\le\Lambda+\sum_{i\in I} a_iP'(i)+o(s).
+\]
+At each $i\in I$ test the nonnegative slack $1-\sigma_iP$ at displacement $\sigma_i P'(i)/\kappa_i$. Since its curvature there tends to $\kappa_i$, we find
+\[
+ D_i\ge P'(i)^2/(2\kappa_i)+o(s^2).
+\]
+Inserting both inequalities in \eqref{cost2} and completing squares yields the upper estimate.
+
+\paragraph{A feasible recovery sequence.}
+Fix $\varepsilon>0$ and set $w_i=\kappa_i a_i$. Let
+\[
+ Z=\sum_{i\in I} w_i L_i+VJ_\varepsilon,\qquad
+ J_\varepsilon(x)=M x^2(x-1)-\varepsilon .
+\]
+Choose fixed $M>0$ sufficiently large that $Z'(b)<0$ and $\sigma_j Z(j)<0$ at all light sites. Indeed $V'(b)<0$, $b>u>1$, $V(u)>0$ and $V(r)<0$. At zero and one the constant $-\varepsilon$ suffices. The cubic objective identity at $d=0$ gives $-BZ'(b)+\sum_L c_j\sigma_j Z(j)=\sum_I a_iw_i-\varepsilon$.
+
+Let $q_d=p+VR_d$ be the uncut maximizer. Form $P_s=q_d+sZ+Y_s$ with
+\[
+ Y_s(i)=-\sigma_i s^2\left(\frac{w_i^2}{2\kappa_i}+\varepsilon\right)
+ \quad(i\in I),\qquad Y_s(t)=-1-q_d(t)-sZ(t).
+\]
+Use ordinary interpolation at these distinct sites. As $q_d'(b)\to0$ and $Z(b)=0$, all data are $o(s)$ and $\|Y_s\|=o(s)$. Near a light site the signed perturbation is strictly inward on a fixed neighborhood. Near $b$, $P_s'(t)<0$ for small $s$, since $q_d'(b)\le0$, $q_d''$ is positive nearby and $Z'(b)<0$. Positive curvature and $P_s(t)=-1$ ensure the lower bound to the left of $t$. At each $i\in I$ the slack has value $s^2(w_i^2/(2\kappa_i)+\varepsilon)$ and derivative $-\sigma_i s w_i+o(s)$. Its curvature on a sufficiently small fixed neighborhood is at least $\kappa_i-\eta$ for arbitrary small fixed $\eta>0$. Choose $\eta$ so that $w_i^2/(2(\kappa_i-\eta))<w_i^2/(2\kappa_i)+\varepsilon$. A quadratic lower bound proves feasibility. All remaining constraints follow from uniform convergence to $p$ away from its contacts.
+
+Equation \eqref{cost2} for this candidate gives
+\[
+ \liminf\frac{\Delta-s\Lambda}{s^2}\ge
+ \frac B2p''(b)+\sum_I\left(a_iw_i-\frac{w_i^2}{2\kappa_i}\right)
+ -(1+|I|)\varepsilon .
+\]
+Letting $\varepsilon$ decrease to zero proves the result.
+\end{proof}
+
+\paragraph{Numerical check and its limitation.}
+We tested a separate dual candidate at $s=(h/K)d^{m+1}$. This choice makes the two leading contributions comparable even for large $K$. Interpolate the prescribed signs with zero slopes at the two light contacts $z,y$ and at $i+s\sigma_i a_i$ for $i\in I$, and set the value at $t$ to $-1$. There are $D+1$ conditions. We checked the resulting polynomial on both intervals by factoring known contact zeros and subdividing in the Bernstein basis with outward rounding. The entries below are $(\text{candidate excess}-s\Lambda)/(Ks^2)$, rounded to seven decimals. They give lower bounds, not certified approximations to the exact finite-$s$ optimum.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule $m$ & $K$ (approx.) & $d=10^{-4}$ & $10^{-6}$ & $10^{-8}$\\\midrule
+2 & $1.07950\cdot10^{10}$ & 1.0000062 & 1.0000001 & 1.0000000\\
+4 & $1.06718\cdot10^{17}$ & 1.0000052 & 1.0000001 & 1.0000000\\
+6 & $7.07296\cdot10^{23}$ & 1.0000031 & 1.0000000 & 1.0000000\\\bottomrule
+\end{tabular}
+\end{center}
+The interpolated candidate need not work at larger $s$. With $m=4$, $s=d^5$ and $d=10^{-4},10^{-6}$ it violates the lower bound at $u$. These rejected cases are retained in the checks. The proof uses the separate recovery sequence above.
+
+\hd{Selection on the limiting face}
+
+We now allow the masses on $I$ to be arbitrary fixed $m_i>0$. All other data in Section~5, including $B,c,v$, are unchanged. These masses do not occur in $\Lambda$. They do affect the next term. Let $L_b$ have value one at $b$, zero at the other heavy and all light sites, and derivative zero on $I$. Define
+\[
+ \mathcal F=\{R\in\mathbb R[x]_{\le3}:q=p+VR\in\mathcal Q,\ R(0)=0\},
+ \qquad T(R)=R'(0)+R(1).
+\]
+For any polynomial $q$ of degree at most $D$ put
+\[
+ \mathcal K(q)=\tfrac B2 q''(b)-B L_b'(b)q'(b)
+ -\tfrac12\sum_{i\in I}\frac{\sigma_i a_i^2}{m_i}q''(i),\qquad
+ \Psi(\tau)=\max_{R\in\mathcal F}\{\mathcal K(p+VR)+\tau T(R)\}.
+\]
+In this section $K=\mathcal K(p)$, with the indicated masses. In particular the middle term, invisible at $p$, must be retained on the rest of the face.
+
+\begin{theorem}\label{face}
+For the two-node family and any fixed positive masses on $I$, as $s\downarrow0$ and $d\ge0$ tends to zero, including $d=0$,
+\[
+ \boxed{\Delta(s,c+dv)=s\Lambda(c+dv)+s^2\Psi(d/s)+o(s^2).}
+\]
+The function $\Psi$ is continuous, convex and nonincreasing on $[0,\infty)$, with $\Psi(\infty)=K$ by continuous extension. The term $\Psi$ can be constant or nonconstant with the same uncut response $\Lambda$.
+\end{theorem}
+
+\begin{proof}
+Compactness of $\mathcal F$ follows from that of $\mathcal Q$ and injectivity of multiplication by $V$. As in Section~6, $T\le0$ on the face, with equality only at zero. The asserted properties of $\Psi$ follow by maximization of affine functions with bounded slopes. In particular maximizers converge to zero as $\tau\to\infty$, by comparison with $K$ and compactness. This also gives the limit of the maximum.
+
+\paragraph{An upper bound using fixed test points.}
+Keep the notation $P=p+VR+W$ of Section~6. Again $D_*=O(s^2)$ by Theorem~\ref{bridge} and its proof. In the exact interpolation formula for $W$ the value at $b$ is now $sP'(b)+O(s^2)$. Thus
+\[
+ W=sP'(b)L_b+\sum_{i\in I}P'(i)L_i+O(s^2).
+\]
+The light values of $W$ are zero. For each $i\in I$ evaluate the cut constraint at $i+s\sigma_i a_i/m_i$. These sites lie in the constrained intervals for small $s$. Taylor's theorem gives
+\[
+ s a_iP'(i)-m_iD_i\le -\frac{s^2\sigma_i a_i^2}{2m_i}P''(i)+O(s^3).
+\]
+This estimate does not divide by a limiting curvature. Inserting it and the expression for $W$ into \eqref{cost2}, with the sum of deficits weighted by $m_i$, gives
+\begin{equation}\label{fixedtest}
+ \Delta\le s\{R(0)+dT(R)\}+s^2\mathcal K(P)+O(s^3).
+\end{equation}
+
+Take a sequence with $d/s\to\tau<\infty$. We have $R(0)\le0$, and \eqref{fixedtest} and $\Delta\ge0$ force $R(0)=O(s)$. Along convergent subsequences $W\to0$, so the limit of $R$ belongs to $\mathcal F$. Dropping $sR(0)$ yields $\limsup\Delta/s^2\le\Psi(\tau)$. Here $\Lambda(c+dv)/s\to0$ by Theorem~\ref{family}.
+
+\paragraph{Lower bound at a finite ratio.}
+The face has a point $q^\circ=p+VR^\circ$ with strict slack except at the heavy sites and zero, strictly negative derivative at zero and at $b$, and strictly positive signed slack curvature at $I$. Indeed take $R^\circ=\epsilon x(x-\alpha)$ with $1<\alpha<u$ and small fixed $\epsilon>0$. The perturbation is inward at $1,u,r$, linear inward at zero and on the left of $b$, and preserves the quadratic slack at $I$. Compactness away from the contacts finishes the check.
+
+Mix any maximizing polynomial on the face with an arbitrarily small fixed positive proportion of $q^\circ$. Write the mixture as $q=p+VR$. For $i\in I$ set $k_i=-\sigma_i q''(i)>0$ and $w_i=k_i a_i/m_i$. Fix $\varepsilon>0$ and use
+\[
+ Z=q'(b)L_b+\sum_{i\in I}w_i L_i-\varepsilon V,\qquad
+ P_s=q+sZ+Y_s ,
+\]
+where $Y_s$ interpolates the values
+\[
+ Y_s(t)=-1-q(t)-sZ(t),\qquad
+ Y_s(i)=-\sigma_i s^2\left(\frac{w_i^2}{2k_i}+\varepsilon\right),\quad i\in I.
+\]
+Since $Z(b)=q'(b)$ the first datum is $O(s^2)$, so $\|Y_s\|=O(s^2)$. At zero $Z(0)<0$ and the slope of $q$ is strictly negative. Near $t$, $P_s$ has negative derivative and value $-1$ at $t$. The local quadratic estimate of Section~6 applies at $I$ with $k_i$ in place of $\kappa_i$. All other contacts have been opened. Hence $P_s$ is feasible.
+
+In the expansion \eqref{cost2} the linear part of $\Phi_c$ applied to $Z$ is
+$-B L_b'(b)q'(b)+\sum_i a_i w_i-\varepsilon$. Completing the squares at the prescribed $w_i$ gives
+\[
+ \liminf\Delta/s^2\ge \mathcal K(q)+\tau T(R)
+ -\varepsilon\left(1+\sum_{i\in I}m_i\right).
+\]
+Let $\varepsilon$ decrease to zero, then remove the mixing. This proves the finite-ratio formula even when some curvatures of the original maximizer vanish.
+
+\paragraph{Unbounded ratios.}
+For $d/s\to\infty$ the selection argument of Section~6 still gives $P\to p$. The two positive evaluation weights give $R(0)+dT(R)\le\Lambda+O(sd)$ since $W$ vanishes at the light sites. Thus \eqref{fixedtest} gives the upper coefficient $K$. The lower construction of Section~6 uses $w_i=\kappa_i a_i/m_i$ and the deficits weighted by $m_i$, giving the same coefficient. This rederives the upper estimate of Theorem~\ref{sharp} with fixed test sites. Every sequence has a subsequence on which $d/s$ converges in $[0,\infty]$, so continuity gives the stated joint remainder. The examples below establish the last assertion.
+\end{proof}
+
+\paragraph{When the profile is constant.}
+Use the Lagrange basis of Section~5 and let $\mathcal D(R)=\mathcal K(VR)$. On $\mathcal F$ the light values satisfy $R(1)\le0$, $R(u),R(r)\ge0$ and $R(0)=0$. Hence the three inequalities
+\[
+ \mathcal D(-l_1)\le0,\qquad \mathcal D(l_u)\le0,\qquad
+ \mathcal D(l_r)\le0
+\]
+suffice for $\Psi\equiv K$. For the three specific node configurations enclosed in the computational supplement, all with unit masses on $I$, the following outward-rounded bounds hold. These checks are specific to those configurations.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule $m$ & $\mathcal D(-l_1)$ & $\mathcal D(l_u)$ & $\mathcal D(l_r)$\\\midrule
+2 & $<-2.5\,10^5$ & $<-3.5\,10^5$ & $<-2.7\,10^5$\\
+4 & $<-4.0\,10^8$ & $<-4.8\,10^8$ & $<-1.1\,10^9$\\
+6 & $<-7.4\,10^{11}$ & $<-8.3\,10^{11}$ & $<-3.9\,10^{12}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{A nonconstant profile and its tail.}
+Put $F=x^2(x-1)$, $A=\mathcal D(F)$, $J_0=\mathcal D(-x^2)$ and $N_0=\mathcal D(x(x-1))$. If $A>0$, then
+\begin{equation}\label{tail}
+ \Psi(\tau)>K\quad(0\le\tau<\infty),\qquad
+ \Psi(\tau)-K\sim h A^m\tau^{1-m}\quad(\tau\to\infty).
+\end{equation}
+Indeed every face polynomial is represented by
+$R=aF-b_0x^2+c_0x(x-1)$ with $b_0,c_0\ge0$, by the constraints at one and zero. The gain over $K$ is
+$Aa-(\tau-J_0)b_0-(\tau-N_0)c_0$.
+For large $\tau$ take $w=A/(\tau-J_0)>0$. Testing at $1+w$ bounds this gain by
+\[
+ (\tau-J_0)\frac{H(1+w)}{(1+w)^2}\sim h A w^{m-1}.
+\]
+For a matching lower bound take $c_0=0$, $a=mh w^{m-1}$ and $b_0=(m-1+\eta)h w^m$ with fixed $\eta>0$. Near one the inequality follows by putting $x=1+wv$ and using $v^m-mv+m-1+\eta>0$ on bounded sets. For $|v|$ sufficiently large within the neighborhood, the order-$m$ slack dominates the linear growth in $v$. Near zero $R\le0$. At $u,r$ the signs are inward, at $b$ the derivative is negative and all other heavy sites retain their quadratic slack. Thus the gain is $(1-\eta)h A w^{m-1}$. Send $\eta$ to zero and use monotonicity for strict positivity at every finite ratio.
+
+In the enclosed $m=2$ example change just the heavy mass at the fifth interior site of Section~5 from $1$ to $1/10$. This leaves the light coefficients and the two-node optimum unchanged. Interval evaluation gives $349455<A<349456$, whereas $A<0$ before the change. As an additional check, for $w=10^{-4},10^{-6},10^{-8},10^{-10}$ we tested the lower polynomials with $\eta=100w$ over the whole interval. The analytic lower and upper bounds divided by $hAw$ both approach one. Formula \eqref{tail} is a statement about the limiting profile. It does not by itself give a third term of the simultaneous expansion in $s,d$.
+
+\division{III}{The cutoff and the change of contact}
+\hd{An exact test for a constant profile}
+
+In the setting of Theorem~\ref{face}, define four cubics
+\[
+ F=x^2(x-1),\quad G=x^2(x-u),\quad
+ H_*=-x(x-1)(x-r),\quad M=-x(x-u)(x-r).
+\]
+Write $L=-T$. Its values on these cubics, in order, are
+$0,u-1,r,ur+(u-1)(r-1)$.
+
+\begin{theorem}\label{rays}
+At each $\tau\ge0$, $\Psi(\tau)=K$ if and only if
+\[
+ \mathcal D(E)\le\tau L(E)\qquad(E=F,G,H_*,M).
+\]
+In particular $\Psi$ is constant exactly when the four values of $\mathcal D$ are nonpositive. If $\mathcal D(F)>0$, the profile never reaches $K$ at finite $\tau$. Otherwise the first point of equality is
+\[
+ \tau_*=\max\left\{0,\frac{\mathcal D(G)}{u-1},
+ \frac{\mathcal D(H_*)}{r},\frac{\mathcal D(M)}{ur+(u-1)(r-1)}\right\}.
+\]
+The profile is strictly decreasing up to first equality and constant thereafter.
+\end{theorem}
+
+\begin{proof}
+Write $R=xS$ with $\deg S\le2$. The closed cone generated by $\mathcal F$ is given exactly by
+\[
+ S(0)\le0,\qquad S(1)\le0,\qquad S(u)\ge0,\qquad S(r)\ge0 .
+\]
+Necessity follows from the slope constraint at zero and the three light values. For sufficiency first make all signs strict by adding $\epsilon(x-\alpha)$ to $S$, with $1<\alpha<u$. Then $S(b)>0$ for the perturbed quadratic: it has a root in $(1,u)$, so a nonpositive value inside $(u,r)$ would require at least two more roots counted with multiplicity. Thus $p+\delta VxS$ is feasible for sufficiently small $\delta>0$. At zero the correction points strictly inward to first order, and at $b$ it decreases the derivative, opening the lower constraint to the left. At $I$ the double zeros preserve strict quadratic slack for small $\delta$. The other light contacts move strictly inward, and compactness suffices elsewhere. Letting $\epsilon$ tend to zero proves the closed-cone assertion.
+
+For nonzero $S$ in this cone the sum of its four signed slacks is positive by interpolation. Setting the sum to one gives a compact polygon, since the four values are bounded and determine $S$. Each vertex has at least two zero values. Of the six possible pairs, $(0,r)$ and $(1,u)$ give incompatible signs at the two remaining sites. The other four pairs yield precisely the displayed rays after multiplication by $x$. This use of closure does not require a nonzero feasible multiple of each individual ray.
+
+Now $\Psi(\tau)-K$ is the maximum of $\mathcal D-\tau L$ on $\mathcal F$, which contains zero. Its vanishing is equivalent by linearity and continuity to nonpositivity on the closed cone. This proves the test and the endpoint conventions. If a later value is above $K$, its maximizer has $L>0$ and gives a strictly larger value at every earlier argument. If the later value is the first equality, strictness follows from its definition.
+\end{proof}
+
+\paragraph{Two mass thresholds in one configuration.}
+For the enclosed $m=2$ configuration vary only the mass $\mu>0$ at $a_5$. Set $z=\mu^{-1}-1$. Write
+\[
+ \mathcal D_z(E)=d_E+z e_E,\qquad
+ d_E=\mathcal D_0(E),\qquad
+ e_E=\tfrac12 a_{i}^{\,2}(VE)''(i),\quad i=a_5,
+\]
+where $a_i$ in the last formula is the interpolation coefficient of Section~6. The plus sign comes from $\sigma_i=-1$. The supplement verifies $d_E<0<e_E$ for all four rays and gives the following zeros $z_E=-d_E/e_E$ (rounded).
+\begin{center}
+\begin{tabular}{lrr}
+\toprule Ray & $z_E$ & $1/(1+z_E)$\\\midrule
+$H_*$ & 2.825472 & 0.261406\\
+$M$ & 3.174266 & 0.239563\\
+$F$ & 8.003222 & 0.111071\\
+$G$ & 8.934409 & 0.100660\\\bottomrule
+\end{tabular}
+\end{center}
+On $[z_{H_*},z_F]$ the ratio for $H_*$ exceeds those for $G,M$: interval evaluation verifies both comparisons at both ends, and the differences are affine. Therefore
+\[
+ \tau_*=
+ \begin{cases}
+ 0 & -1<z\le z_{H_*},\\
+ (d_{H_*}+z e_{H_*})/r & z_{H_*}<z\le z_F,\\
+ +\infty & z>z_F .
+ \end{cases}
+\]
+For example, $\mu=1/4$ gives $\tau_*\simeq5168.068$, while $\mu=1/10$ gives the infinite case of Section~7. At $z=z_F$ the cutoff is still finite. Immediately above it the profile has a positive tail at every finite argument. This jump in the first equality time is compatible with continuity of the profile at fixed $\tau$, since the latter is a maximum over a common compact set of functions affine in $z$.
+
+\hd{Order of approach to a finite cutoff}
+
+Suppose $0<\tau_*<\infty$. Put $C=\tau_*L-\mathcal D$ and call a ray active when $C(E)=0$. Write $\delta=\tau_*-\tau>0$. All statements below concern the limiting profile of Theorem~\ref{face}.
+
+\begin{theorem}\label{cutorder}
+As $\delta\downarrow0$, the excess $\Psi(\tau_*-\delta)-K$ is asymptotic to a positive constant times $\delta^k$. The following table gives all alternatives, conditional on the active set.
+\begin{center}
+\begin{tabular}{llllll}
+\toprule Active rays & $k$ & $E$ & $P$ & $a$ & $s_0$\\\midrule
+$H_*$ alone or with $F$ & $m$ & $H_*$ & $x(r-x)$ & $1$ & $+1$\\
+$G$ alone & $2$ & $G$ & $x^2$ & $u$ & $-1$\\
+$M$ alone or with $G$ & $2$ & $M$ & $x(r-x)$ & $u$ & $-1$\\
+$F,G$ or $H_*,M$ or all four & $1$ & & & &\\\bottomrule
+\end{tabular}
+\end{center}
+In the first three rows put $J=\delta L-C$, $U=s_0 J(P)$, $U_0=-s_0 C(P)>0$ and
+\[
+ y=a+s_0\delta L(E)/U,\qquad f(x)=\frac{1-s_0p(x)}{s_0 V(x)P(x)} .
+\]
+Then for all sufficiently small $\delta>0$ the exact excess is
+\[
+ J(P) f(y)\sim \frac{h_a U_0}{P(a)}
+ \left(\frac{L(E)}{U_0}\right)^k\delta^k,\qquad
+ h_1=h,\quad h_u=p''(u)/(2V(u)).
+\]
+In the last row the coefficient is $\max\{L(R):R\in\mathcal F,\ C(R)=0\}$.
+\end{theorem}
+
+\begin{proof}
+The polygon of Section~8 has edges $FG,GM,MH_*,H_*F$ by the common zero constraints. A nonnegative functional vanishes on a face, and at least one active ray has positive $L$ by the cutoff formula. This gives exactly the listed possibilities. In the last row a small positive multiple of $F+G$ or $H_*+M$ is feasible. The former points inward quadratically at zero, the latter vanishes at the simple endpoint $r$, and all remaining light conditions are strict in the inward direction. Both are positive at $b$ and retain the quadratic slack at $I$. Thus the stated maximum is positive. Testing its maximizer gives the lower bound. Maximizers of $J$ on $\mathcal F$ have $C(R)=O(\delta)$ and $J(R)/\delta\le L(R)$, yielding the upper bound by compactness.
+
+In the other rows set $B_0(R)=-R'(0)$ for $G$ alone and $B_0(R)=R(r)$ otherwise. The two independent binding inequalities of the ray $E$ are $-s_0R(a)\ge0$ and $B_0(R)\ge0$. In their coordinates $C$ is a nonnegative combination of the two: it annihilates $E$, and the two neighboring rays give the respective signs. The first coefficient is strictly positive by the listed active sets. This proves $U_0>0$ since $B_0(P)=0$. As $E=P(x)(x-a)$, agreement on $P,E$ gives the identity
+\[
+ J(R)=s_0\frac{U}{P(y)}R(y)-\gamma B_0(R)
+\]
+on cubics vanishing at zero. For a single active ray $\gamma>0$ by continuity from $\delta=0$. With $F,H_*$ active, evaluation on $F$ gives $\gamma>0$ since $J(F)=0$ and $F(y)>0$. With $G,M$ active, evaluate on $G$. After division by $\delta$, the numerator of $\gamma G(r)$ tends to
+\[
+ \frac{u^2 L(M)}{u(r-u)}-L(G)>0
+\]
+since $L(M)>ur$ and $L(G)=u-1$. This covers both ties.
+
+The constraint at $y$ gives $J(R)\le J(P)f(y)$. Equality is achieved by
+\[
+ R_y(x)=P(x)\{f(y)+f'(y)(x-y)\}.
+\]
+Indeed $B_0(R_y)=0$, and $s_0 f$ is locally convex at $a$, with leading term $h_a(x-a)^k/P(a)$, so its tangent supplies the required inequality throughout a fixed neighborhood. The opposite constraint there has strict slack. Since $s_0(y-a)>0$, $f'(y)>0$ and $R_y/f'(y)\to E$ in coefficients. At zero the factor $P$ and the negative affine factor give inward slack. At $r$ either $E(r)>0$ or the perturbation vanishes there with small derivative, preserving the simple endpoint constraint. At the other interior light site the sign is strictly inward. The sign at $b$ is positive for $R_y$, and the squared factors in $V$ preserve the remaining heavy contacts. Compactness away from these sites finishes feasibility. Expanding $f(y)$ proves the formula.
+\end{proof}
+
+\paragraph{Realization with four adjustable masses.}
+Every active set in the table occurs for every configuration of Section~5, at any prescribed cutoff $t>0$. Indeed on $R=xS$ the contribution to $\mathcal D$ from a site $i\in I$ is
+\[
+ -\sigma_i\,\frac{a_i^2 V''(i)i}{2m_i} S(i).
+\]
+The numerator apart from the sign is positive: $V$ has a strict quadratic minimum there and $L_i$ has a simple zero at $b$ by counting its prescribed roots with multiplicities. Take the interior sites with indices $1,4,5,6$ in increasing order, denoted $t_j$. Their signs $-\sigma_{t_j}$ alternate starting with $+$. Any three evaluations span the dual of quadratics, and
+\[
+ \sum_{j=1}^4 \frac{S(t_j)}{\prod_{k\ne j}(t_j-t_k)}=0
+\]
+by cubic interpolation. Negating this relation gives strictly positive coefficients on the four signed evaluations. Thus any real representation of a desired functional, after subtracting all fixed terms, can be made strictly positive by adding enough of this relation. Positive masses realize the resulting coefficients. Choose $\mathcal D=tL-C$ with $C$ the sum of the binding slacks common to the requested rays (zero for the full set). Its zeros on the polygon are exactly the requested face, and some active ray has positive $L$, so Theorem~\ref{rays} gives first equality precisely at $t$. In particular every even $m$ in the family is realized as a cutoff order.
+
+\paragraph{Checks and interpretation.}
+In the first row $U_0=\mathcal D(P)-\tau_*L(P)$ and $L(E)=r$. For the mass interval of Section~8 with positive finite cutoff, including $z_F$, the order is therefore two. At $\mu=1/4$ the coefficient is approximately $0.0073570543$. For the three stored configurations we also tested $z=3,2000,4000000$ respectively and the corresponding $z_F$ for each. At relative distances $\delta/\tau_*=10^{-4},10^{-6},10^{-8}$ the supplement checks positivity of the dual weights and feasibility over both full intervals by removing known roots and testing Bernstein coefficients. The numerical tests here concern the first row only. These are orders in the ratio variable after taking the profile limit, not error estimates uniform in the original displacement.
+
+\hd{Resolution at finite displacement}
+
+\begin{theorem}\label{finite}
+With the fixed data of Theorem~\ref{face}, for every finite $T_0$,
+\[
+ \Delta(s,c+s\tau v)=s^2\Psi(\tau)+O_{T_0}(s^3)
+ \qquad(0\le\tau\le T_0).
+\]
+Consequently, at a positive finite cutoff of order $k$, if $\tau=\tau_*-\delta$, $\delta\downarrow0$ and $s=o(\delta^k)$, then
+\[
+ \Delta(s,c+s\tau v)/s^2-K\sim c_*\delta^k,
+\]
+where $c_*$ is the coefficient in Theorem~\ref{cutorder}.
+\end{theorem}
+\begin{proof}
+The separate term $s\Lambda(c+s\tau v)$ is $O_{T_0}(s^{m+2})$ by Section~5. For an optimal cut polynomial use the decomposition $P=p+VR+W$ in Section~7. Write $e=-R(0)\ge0$. The uniform bounds $D_*=O(s^2)$, $W=O(s)$ and \eqref{fixedtest} give $e=O(s)$ and
+\[
+ \Delta/s^2\le -e/s+\tau T(R)+\mathcal K(P)+O(s).
+\]
+To compare with the face put $\bar q=p+V(R+e)$. This differs from $P$ by $O(s)$ in coefficients. At $I$ it has the prescribed value and zero slope. By Lemma~\ref{repair} applied to the slack of $P$, followed by Taylor expansion of the correction, violations there are at most $Cs|x-i|^2$. At $b$ compare $\bar q(b-u)$ with $P(t-u)-D_b$, $t=b-s$, as in Section~4. The lower violation is at most $Csu$. At zero the slack of $P$ has value $V(0)e$. The one-sided part of the same lemma gives an upper violation of $\bar q$ at most $C(\sqrt e+s)x$. Elsewhere an $O(s)$ bound suffices. Thus a mixture with proportion $C'(s+\sqrt e)$ of $q^\circ$ from Section~7 lies on the face for sufficiently large fixed $C'$. Its cubic differs from $R$ by $O(s+\sqrt e)$. Hence
+\[
+ \Delta/s^2\le\Psi(\tau)-e/s+C''\sqrt e+O(s)\le\Psi(\tau)+O(s).
+\]
+In particular the endpoint deficit must be retained until after the repair.
+
+For the converse let $q=p+VR$ be any face polynomial. Set $\xi_i=i+s\sigma_i a_i/m_i$. Let $A_s q$ be the polynomial taking the same four light values as $q$, with value $-1$ at $t$, value $\sigma_i$ and derivative zero at each $\xi_i$. These $D+1$ Hermite data vary smoothly, $A_0q=q$, and $A_s q-q=O(s)$ uniformly by compactness. Near $\xi_i$ compare $(A_s q)(\xi_i+u)$ with $q(i+u)$. Matching values and slopes give an error $O(su^2)$. At $t-u$ comparison with $q(b-u)$ costs $O(su)$, and near zero the difference from $q(x)$ is $O(sx)$. Away from these neighborhoods the error is $O(s)$. These estimates also apply to $q^\circ$, so $A_s q^\circ$ retains uniform positive slack after division by the indicated distance factors, and strict slack elsewhere. It follows that
+\[
+ (1-Cs)A_s q+Cs A_s q^\circ
+\]
+is feasible for a fixed large $C$, uniformly even when $q$ has degenerate contacts.
+
+Write $\mathcal E_s$ for the dual objective minus the original total variation. For $P=A_s q$, equality holds at the fixed test sites of Section~7, so the calculation of \eqref{fixedtest} is an equality up to $O(s^3)$. Indeed $D_b=0$, $D_i=O(s^2)$, $P'(i)=O(s)$ and the cubic in the decomposition is exactly $R$ by the four unchanged light values. Thus
+\[
+ \mathcal E_s(A_s q)=s^2\{\mathcal K(q)+\tau T(R)\}+O(s^3).
+\]
+The same estimate for $q^\circ$ shows that mixing costs at most $O(s^3)$. Choosing a face maximizer proves the lower bound. Dividing by $s^2$ and applying Theorem~\ref{cutorder} gives the last assertion.
+\end{proof}
+
+\paragraph{Direct bounds on the original optimum.}
+For the first row of Theorem~\ref{cutorder} we performed an additional check independent of an unknown remainder constant. Use simple nodes $0,t,r$ and double nodes $\xi_i,y$, with $y$ from Section~9. Interpolate the contact signs ($+,-,+$ at the simple nodes, $\sigma_i,+$ at the double nodes) and zero double-node derivatives to give $Q_s$. The supplement verifies its two slack inequalities by division and Bernstein subdivision. For any polynomial $P$ of degree at most $D$, Hermite interpolation expresses the original integral as
+\[
+ \sum_j w_jP(x_j)+\sum_{\rm double} d_jP'(x_j).
+\]
+In the tested cases $w_j$ has the prescribed sign and $x_j+d_j/w_j$ lies in $[0,t]$ at each double node. For feasible $P$, interpolate on $j/D$, $0\le j\le D$, where $|P|\le1$ since $t>1$. Differentiating the Lagrange products twice gives
+$\|P''\|_{[0,r]}\le M_D=D(D-1)r^{D-2}D^D2^D/D!$.
+Taylor expansion at the displaced nodes now gives
+\[
+ \mathcal E_s(Q_s)\le\Delta\le\mathcal E_s(Q_s)
+ +\frac{M_D}{2}\sum_{\rm double}d_j^2/|w_j|.
+\]
+Indeed the interpolant gives $\sum_j |w_j|$ before subtracting total variation. This test uses the original measure and requires neither a solver tolerance nor a fitted exponent.
+
+For the three interior mass choices in Section~9, use $\delta/\tau_*=10^{-4},10^{-6},10^{-8}$. At $s=10^{-36},10^{-50}$ for $m=2$, $10^{-70}$ for $m=4$ and $10^{-104}$ for $m=6$, the ratio of $\Delta/s^2-K$ to $\Psi-K$ differs from one by less than $10^{-7}$ in all twelve checks. At $m=2$, $\mu=1/4$, $s=10^{-24}$ and $\delta/\tau_*=10^{-8}$, the same ratio is below $-100$. Only the centered quantity changes sign. The sufficient asymptotic condition is not a numerical tolerance or a necessity claim.
+
+\hd{A cubic correction and the sign change}
+
+Consider the first row of Theorem~\ref{cutorder}, including the tie with $F$. Write $\delta=\tau_*-\tau$ and $G_s=\Delta(s,c+s\tau v)/s^2-K$. Here $c_*$ denotes the positive leading coefficient of the profile excess.
+
+\begin{theorem}\label{cubic}
+For every fixed finite $A>0$, uniformly as $\delta\downarrow0$ and $0<s\le A\delta^m$,
+\[
+ G_s=\Psi(\tau)-K+s C_3+O(s\delta+s^2)
+     =c_*\delta^m+s C_3+O_A(\delta^{m+1}).
+\]
+If $C_3<0$ and $A>c_*/|C_3|$, then for each sufficiently small fixed $\delta>0$ there is exactly one zero in this range,
+\[
+ s_{\rm cross}=\frac{c_*}{|C_3|}\delta^m(1+O(\delta)).
+\]
+The sign is positive below this zero and negative above it in the stated range. For $C_3\ge0$ the sign remains positive in every such fixed window.
+\end{theorem}
+
+\paragraph{Computing the coefficient.}
+Use simple sites $0,b,r$ and double sites $I\cup\{1\}$. Give $b$ velocity $h_b=-1$, $i\in I$ velocity $h_i=\sigma_i a_i/m_i$, and all other sites zero velocity. At every site $j$ prescribe
+\[
+ Z(j)=-h_jp'(j),\qquad
+ Y(j)=-h_j Z'(j)-h_j^2p''(j)/2 .
+\]
+At double sites also prescribe
+\[
+ Z'(j)=-h_jp''(j),\qquad
+ Y'(j)=-h_jZ''(j)-h_j^2p'''(j)/2 .
+\]
+These data uniquely specify $Z,Y$ in degree at most $D$. At $b$ the slope of $Z$ is free of interpolation conditions and must be included in $Y(b)$. Put
+\[
+ X(j)=-h_jY'(j)-h_j^2Z''(j)/2-h_j^3p'''(j)/6 .
+\]
+With $L_{\rm light}=\{0,1,u,r\}$ the formula is
+\[
+ C_3=\sum_{j\in J}\sigma_jm_j X(j)+
+ \sum_{j\in L_{\rm light}}\sigma_j\{c_jY(j)+\tau_*v_j Z(j)\}.
+\]
+
+\begin{proof}
+We construct an analytic extension of the optimal value from the indicated window. Use the original integral as a linear functional on polynomials. In the Hermite representation of Section~10 keep simple nodes $0,b-s,r$ and double nodes $x_i$ near $i\in I$ and $z$ near one. Write $w_j,d_j$ for the value and derivative weights. All weights are analytic in the parameters and nodes by nonsingularity. When $s=0$ and $x_i=i$, only the heavy value weights are nonzero, for any nearby $z$.
+
+\paragraph{Removing derivative weights.}
+First solve $d_i=0$ for the heavy double nodes. At the base point the Jacobian in $x_i$ is diagonal with entries $-\sigma_i m_i$, by differentiating the representation on a fixed polynomial and comparing Hermite coordinates. Hence the solution is analytic. At first order the functional left after moving $b$ is
+\[
+ N(g)=-Bg'(b)+\sum_{L_{\rm light}}c_j\sigma_jg(j).
+\]
+It equals $R(0)$ on $g=VR$ by Section~5. Subtracting $g(0)/V(0)$ leaves a functional supported on the heavy values and slopes on $I$, since the kernel of these data consists exactly of the $VR$. Testing on $L_i,L_b$ gives slope coefficients $a_i$ and value coefficient $-BL_b'(b)$ at $b$. Thus $x_i=i+sh_i+O(s^2)$, $w_0=s/V(0)+O(s^2)$, and $d_z,w_z,w_r$ are divisible by $s^2$.
+
+Test at second order on $g=VR$ with $R(0)=0$. The coefficient remaining for $z,r$ and the derivative at $z$ is
+\[
+ \tau T(R)+\tfrac B2g''(b)-B L_b'(b)g'(b)
+ -\tfrac12\sum_{i\in I}\sigma_i m_i h_i^2g''(i)
+ =\mathcal D(R)-\tau L(R).
+\]
+Indeed $g(i)=g'(i)=0$ on $I$, and the cross term at $b$ uses the first-order weight just computed. By Section~9, at $z=y$ this functional is $\lambda R(y)-\gamma R(r)$ with $\lambda=U/P(y)>0$, where $P=x(r-x)$. Thus at $s=0$ the extended weights $(w_z,d_z,w_r)/s^2$ at $z=y$ are
+\[
+ (\lambda/V(y),0,-\gamma/V(r)).
+\]
+The data $g(z),g'(z),g(r)$ are independent on this three-dimensional space. Differentiating again, the derivative in $z$ of the extended derivative weight at $z=y$ is $-\lambda/V(y)$, nonzero even at $\delta=0$. The implicit function theorem therefore gives an analytic $z=y+O(s)$ killing the last derivative weight. Heavy signs and the signs at zero and $z$ are correct for small positive $s$. At $r$ the leading weight is positive: $\gamma$ stays positive for $H_*$ alone and is comparable to $\delta$ in the tie, by testing on $F$. Hence the $O(s)$ error in the scaled weight is harmless.
+
+\paragraph{Feasibility and optimality.}
+Interpolate the prescribed signs and zero double-node derivatives at these adjusted nodes. The interpolant is $O(s)$ in coefficient distance from $q_\delta=p+VR_y$ of Section~9. At the heavy double sites strict signed curvature persists, and at $r$ the simple contact persists. Near zero, $u$ and $b$, the inward perturbation of $p$ has scale $\delta^{m-1}$ by $R_y/f'(y)\to H_*$. At zero it gives slack at least a constant times $\delta^{m-1}x$, and near $u$ at least a constant times $\delta^{m-1}$. Near $b$ the derivative of $q_\delta$ at $b$ is negative of order $\delta^{m-1}$ and the second derivative stays positive. Thus the adjusted interpolant has negative derivative at $b-s$ and value $-1$ there. These controls persist because $s=o(\delta^{m-1})$.
+
+Near one the upper slack of $q_\delta$ is $VP$ times the tangent remainder of $f$ at $y$. It is bounded below by $c\delta^{m-2}(x-y)^2$: integrate $f''(v)\gtrsim |v-1|^{m-2}$ along the segment, using $y-1\asymp\delta$. Equivalently the rescaled integral $\int_0^1(1-t)|1+t w|^{m-2}\,dt$ has positive infimum over real $w$. Compare at equal offsets from $z$ and $y$. Matching values and slopes makes the difference $O(s)(x-z)^2$. Compactness handles the rest. The interpolant is feasible and attains the bound from the signed evaluation weights, proving optimality.
+
+\paragraph{Expansion.}
+Replacing the adjusted nodes by $i+sh_i,y$ changes the integral of the sign interpolant by $O(s^4)$. Indeed the exact representation just constructed evaluates it at offsets $O(s^2)$ at the heavy double nodes and $O(s)$ at the light double node of weight $O(s^2)$. The derivatives vanish at the unadjusted double nodes, so Taylor's formula gives the claim. This comparison does not require the unadjusted interpolant to be feasible.
+
+Both interpolated objectives are analytic near $(s,\delta)=(0,0)$. The constant and linear excess coefficients vanish and the quadratic one is $\Psi(\tau)$ by Theorem~\ref{finite} for fixed small positive $\delta$, hence by continuity also at zero. At $\delta=0$ the unadjusted interpolant starts at $p$. Expanding its interpolation conditions at the linearly moving sites gives exactly the displayed $Z,Y$ and the third coefficient values $X(j)$. Integration gives $C_3$. Analyticity yields the claimed uniform remainder and $\partial_sG_s=C_3+O(\delta+s)$ at fixed $\delta$. Together with the analytic profile formula in Section~9 this proves the zero and sign assertions.
+\end{proof}
+
+\paragraph{Independent finite bounds.}
+For the three interior mass choices of Section~9 the computed values are rounded below. Here $\beta=c_*/|C_3|$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule $m$ & mass at $a_5$ & $C_3$ & $\beta$\\\midrule
+2 & $1/4$ & $-2.257703\,10^{15}$ & $3.258646\,10^{-18}$\\
+4 & $1/2001$ & $-3.719839\,10^{25}$ & $6.279318\,10^{-50}$\\
+6 & $1/4000001$ & $-5.145814\,10^{35}$ & $3.328875\,10^{-94}$\\\bottomrule
+\end{tabular}
+\end{center}
+At $\delta/\tau_*=10^{-8},10^{-10},10^{-12},10^{-16}$ we applied the original integral bounds of Section~10 at $s=(1\pm10^{-5})\beta\delta^m$. The lower bound on $G_s$ was positive at the smaller displacement and the upper bound negative at the larger one in all twelve pairs. These checks certify signs at the endpoints. Uniqueness is an asymptotic assertion, with no explicit threshold for its validity.
+
+\hd{Changing the cubic sign with the same second profile}
+
+The cubic coefficient contains information that the first two responses can lose. Here equality of profiles means equality of $\Psi$ itself, including its baseline $K$. We vary only the masses on $I$ and write $z_i=1/m_i$. The sites and light data, hence $\Lambda$, remain fixed.
+
+\begin{theorem}\label{control}
+For each of the enclosed configurations $m=4,6$, start with any positive masses giving the first row of Theorem~\ref{cutorder}. For every sufficiently large prescribed increase in $K$, there are two new positive mass vectors with that same increase, the original $\mathcal D$ on cubics vanishing at zero, and opposite signs of $C_3$. The two new vectors have identical $\Psi$ on $[0,\infty)$, the original cutoff and the original order. Their segment in reciprocal masses preserves these equalities and contains exactly one point with $C_3=0$.
+
+For the enclosed $m=2$ configuration, two positive mass vectors give the same $K$, cutoff and profile on a neighborhood of the cutoff, with opposite cubic signs.
+\end{theorem}
+
+\begin{proof}
+Write $R=xS$ with $\deg S\le2$. With constants independent of $z$ we have
+\[
+ K=K_b+\sum_{i\in I} k_i z_i,\qquad
+ \mathcal D(R)=D_b(R)+\sum_{i\in I} d_i z_i S(i),
+ \]\[ k_i=-\sigma_i a_i^2 p''(i)/2>0,\quad
+ d_i=-\sigma_i a_i^2 V''(i)i/2.
+\]
+Here $k_i,d_i$ are local notation for heavy sites. At fixed $\tau_*$, the formula in Section~11 is a polynomial of degree at most two in $z$. In fact $Z,Y$ have degrees at most one and two in these variables. At $i\in I$ each term in $X(i)$ contains $h_i=\sigma_i a_i z_i$, cancelling the denominator in $m_iX(i)$. At $b$ the velocity is fixed. The homogeneous quadratic part is independent of $\tau_*$ since its explicit occurrence multiplies only $Z$.
+
+Choose the first four or last four sites of $I$ in increasing order, denoting the block by $J'$. Define
+\[
+ v_i=\frac{-1}{d_i\prod_{j\in J',\,j\ne i}(i-j)}\quad(i\in J'),
+ \qquad v_i=0\quad(i\notin J'),\qquad
+ n=\frac{v}{\sum_i k_i v_i}.
+\]
+Alternation gives $v_i>0$ on the block. Cubic interpolation as in Section~9 gives $\sum_i d_i n_i S(i)=0$. Thus $z+\ell n$ preserves $\mathcal D$ and increases $K$ by exactly $\ell$. For the two blocks let $\alpha_-,\alpha_+$ be the quadratic coefficients in $\ell$, respectively. The following strict enclosures use the stored nodes:
+\begin{center}
+\begin{tabular}{rrr}
+\toprule $m$ & $\alpha_-$ & $\alpha_+$\\\midrule
+4 & $(-2.48,-2.46)\,10^{-7}$ & $(2.00,2.02)\,10^{-9}$\\
+6 & $(-4.29,-4.27)\,10^{-9}$ & $(4.70,4.73)\,10^{-13}$\\\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, compute each coefficient by the second forward difference of $C_3$ at $0,\ell,2\ell$ divided by $2\ell^2$, using the base masses of Section~11 and $\ell=100K_{\rm base}$. This identity is exact for quadratics and independent of the base point. Opposite leading signs prove the assertion for large $\ell$. Affinity preserves the data along the segment. A polynomial of degree at most two with strictly opposite endpoint signs has exactly one zero in the open segment, and it is simple.
+
+For $m=2$ the only block has four sites. The map from reciprocal masses to the pair $(\mathcal D,K)$ is injective: any three signed evaluations on quadratics are independent, and the one-dimensional kernel for $\mathcal D$ changes $K$. Instead preserve $K,\mathcal D(H_*),\mathcal D(P)$ with $P=x(r-x)$. Start at
+\[
+ z^+=(18,9/1000,1/500,1/70000).
+\]
+Define $z^-$ by these same three data and $z^-_4=z^+_4+1/7000$ in the ordering of $I$. The three-row matrix of linear parts has nonzero minor on its first three columns by interval evaluation. Its signed minors give
+$z^-\simeq(7.964493,0.001613034,0.001092278,0.000157143)$.
+The supplement checks positivity and strict inactivity of $F,G,M$ at both ends for $\tau_*=\mathcal D(H_*)/r\simeq4.756703$. The Section~9 formula depends locally only on $K$, $\tau_*$ and $\mathcal D(P)$ for fixed nodes, so both profiles agree there. The signs follow from the next table. This argument does not assert global equality for $m=2$.
+\end{proof}
+
+\paragraph{Examples and direct tests.}
+For $m=4,6$ use the base and increase specified above, so the common baseline is $101K_{\rm base}$. In each row $\theta$ parametrizes $(1-\theta)z^-+\theta z^+$. Values are rounded.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule $m$ & common $K$ & $C_3(z^-)$ & $C_3(z^+)$ & zero $\theta$\\\midrule
+2 & $5.31635\,10^6$ & $-6.51285\,10^7$ & $5.65836\,10^7$ & 0.654690\\
+4 & $1.07880\,10^{19}$ & $-2.82061\,10^{31}$ & $2.25821\,10^{29}$ & 0.903988\\
+6 & $7.14369\,10^{25}$ & $-2.14136\,10^{43}$ & $2.32509\,10^{39}$ & 0.975814\\\bottomrule
+\end{tabular}
+\end{center}
+In each pair, take $\delta/\tau_*=10^{-8},10^{-12}$ and, for each distance, test both displacements $s=2c_*\delta^m/|C_3(z^\pm)|$ on both vectors. The original integral bounds of Section~10 give $G_s<0$ for $z^-$ and $G_s>0$ for $z^+$ in all twelve paired tests. These are comparisons at identical $s,\tau$ within each pair. Theorem~\ref{cubic} addresses the shrinking window only. At the interpolated zero it removes the cubic correction at the cutoff, without determining the next sign on larger scales.
+
+\hd{When the cubic coefficient vanishes}
+
+Take the three interpolated zeros of Section~12, using the exact roots in reciprocal mass coordinates. Set $\rho=s/\delta^{m-1}$. This scale is larger than the one used in Section~11. Write $Q(s,\delta)$ for the sign interpolant with the analytically adjusted nodes of that section, and put $Z_*=\partial_s Q(0,0)$.
+
+\begin{theorem}\label{critical}
+For the three specified configurations let $E=v_u Z_*(u)$ and $\rho_0=c_*/(-E)$. In each case $E<0$. Uniformly on compact subintervals of $0\le\rho<m\rho_0$, with the normalized value extended at zero,
+\[
+ \frac{G_s}{\delta^m}=
+ \begin{cases}
+ c_*+E\rho+O(\delta), &m=4,6,\\
+ c_*+E\rho+D_4\rho^2+O(\delta),&m=2.
+ \end{cases}
+\]
+For $m=4,6$ there is exactly one sign change on $0<\rho\le R$ for each fixed $\rho_0<R<m\rho_0$ and sufficiently small $\delta>0$. Its location is
+$s=\rho_0\delta^{m-1}(1+O(\delta))$.
+For $m=2$ the quadratic is strictly positive and no such change occurs on any compact subinterval of the stated range.
+\end{theorem}
+
+\begin{proof}
+First consider the analytic objective furnished by the adjusted nodes, before imposing feasibility. Denote its normalized excess over $K$ by $\widehat G$. The analytic extension follows from Section~11. Differentiation at fixed $s$ gives
+\[
+ \partial_\delta\widehat G=-\sum_{j\in L_{\rm light}}\sigma_j v_j(Q(j)-p(j)).
+\]
+Indeed the integral of $\partial_\delta Q$ vanishes by exact quadrature: the simple nodes do not move with $\delta$ and $Q'$ vanishes at the moving double nodes. The formula extends to $s=0$. Since $Z_*$ vanishes at $0,1,r$, the mixed coefficient is precisely $E$. Using $C_3=0$ gives
+\[
+ \widehat G=c_*\delta^m+O(\delta^{m+1})
+ +s(E\delta+O(\delta^2))+s^2(D_4+O(\delta+s)).
+\]
+After scaling, the error estimates also hold after one derivative in $\rho$ by analyticity.
+
+\paragraph{Extent of the contact pattern.}
+Let $A=U_0$ from Section~9 and
+\[
+ W=\frac{mh}{r-1}(r/A)^{m-1}VH_*.
+\]
+Section~9 and analyticity give $Q=p+\delta^{m-1}(W+\rho Z_*+O(\delta))$ in coefficients. The three margins at zero, $u$ and the moving endpoint, after division by $\delta^{m-1}$, have leading terms
+\[
+ -W'(0)-\rho Z_*'(0),\quad W(u)+\rho Z_*(u),\quad
+ -W'(b)+\rho\{p''(b)-Z_*'(b)\}.
+\]
+The first and third have positive intercepts and positive slopes in the three examples (interval checks below). The second has negative slope. By Section~5,
+$v_u V(u)u(u-1)(r-u)=r$, so $v_u W(u)=mc_*$. Thus the second margin stays positive exactly up to $m\rho_0$ at leading order. Positivity with a uniform margin on any smaller compact interval ensures feasibility near these three sites: the correction vanishes at zero, is inward on a neighborhood of $u$, and the curvature at the moving endpoint remains positive. Near one the comparison in Section~11 still works since $s=o(\delta^{m-2})$. The heavy double contacts and $r$ persist. The weight at $r$ remains positive since $H_*$ alone is active. Hence $\widehat G=G_s$ there. For fixed $\rho>m\rho_0$ this interpolant violates the constraint at $u$ for small $\delta$; this does not determine the optimum beyond the boundary.
+
+\paragraph{Computing the jets.}
+For $m>2$ the node near one contributes no first-order change in the slope data since $p''(1)=0$. Hence $Z_*=Z$ of Section~11. For $m=2$ use the following calculation at $\delta=0$. Place heavy double nodes at $i+sh_i$ and the light double node at $1+s\nu$. Expand the resulting interpolant as $\sum_{j=0}^4 s^j Q_j+O(s^5)$ with $Q_0=p$. At each site $x$ of velocity $w$, match values, and at double sites also derivatives, by the recurrence
+\[
+ Q_j^{(l)}(x)=-\sum_{a=1}^j\frac{w^a}{a!}Q_{j-a}^{(l+a)}(x)
+ \qquad(l=0\text{ or applicable }l=1).
+\]
+Let $d(\nu)$ be its fourth objective coefficient, obtained by integrating $Q_4,Q_3,Q_2$ against the respective constant, linear and quadratic measure coefficients.
+Write $e_i$ for the second-order displacement of the true heavy node. If $g_i$ is the cardinal slope polynomial at $i$ on the base grid and $w_{j,1}$ the first-order value weights, then
+\[
+ \sigma_i m_i e_i=\tau_*\sum_{L_{\rm light}}\sigma_jv_jg_i(j)
+ -\sum_{j\in J}\left[w_{j,1}h_jg_i'(j)+
+ \tfrac12\sigma_jm_jh_j^2g_i''(j)\right].
+\]
+This is the second-order quadrature identity on $g_i$; in particular the simple node $b$ contributes through its derivative. The first-order weights are obtained by applying $N$ of Section~11 to the cardinal value polynomials.
+
+Let $\nu_*$ be the true light velocity. Taylor expansion at the unadjusted double nodes and evaluation by the true quadrature give
+\[
+ D_4-d(\nu)=\sum_{i\in I}\frac{m_i\kappa_i e_i^2}{2}
+ +\frac{\lambda_0}{V(1)}\frac{-p''(1)}2(\nu-\nu_*)^2,\qquad
+ \lambda_0=A/(r-1).
+\]
+The heavy offsets are $s^2e_i+O(s^3)$ and the light offset is $s(\nu_*-\nu)+O(s^2)$ with weight $s^2\lambda_0/V(1)+O(s^3)$. This proves the identity without assuming feasibility of the trial interpolants. Evaluate $d$ at $0,1,-1$ to locate its vertex $\nu_*$. Then $Z_*=Q_1(\nu_*)$ and $D_4$ is the vertex value plus the heavy sum.
+
+\paragraph{Certificates.}
+The supplement gives the following rounded coefficients.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule $m$ & $E$ & $\rho_0$\\\midrule
+2 & $-4.59585\,10^5$ & $1.84667\,10^{-5}$\\
+4 & $-8.06788\,10^{17}$ & $2.89519\,10^{-42}$\\
+6 & $-2.61591\,10^{24}$ & $6.54831\,10^{-83}$\\\bottomrule
+\end{tabular}
+\end{center}
+The interval tests check the two positive margin slopes and the negative slope at $u$. For $m=2$ they give $D_4\simeq7.358744135\,10^9$ and $E^2-4c_*D_4<0$. This proves strict positivity in the quadratic case. In the other two cases the limiting line has strictly negative slope; convergence with its derivative gives the stated unique zero and location.
+\end{proof}
+
+\paragraph{Finite checks.}
+For each configuration, at $\delta/\tau_*=10^{-8},10^{-12}$ and $\rho/\rho_0=1/2,1,3/2$, the Section~10 bounds on $G_s/(c_*\delta^m)$ agree with the displayed limiting expression divided by $c_*$ to within $10^{-5}$. To reduce the bound width we twice replace each double node by a rounded midpoint of its displacement proposal $x_j+d_j/w_j$, recomputing the representation each time. Only the final grid is used to certify feasibility and the two bounds; no convergence assumption is required.
+
+\hd{Activation of a new lower contact}
+
+Keep the three configurations of Theorem~\ref{critical}. Set $a=m\rho_0$, $s=a\epsilon^{m-1}$ and $\delta=\epsilon x$. We allow bounded real $x$, including negative values, so the window extends across $\tau_*$. Define
+\[
+ P_m(x)=x^m-mx+\mathbf1_{\{m=2\}}D_4a^2/c_* .
+\]
+Here $x$ is a scaled parameter; we use $X$ for the polynomial variable.
+
+\begin{theorem}\label{switch}
+There is a local switching point $x_c(\epsilon)=1+O(\epsilon)$. For bounded $x$ and sufficiently small $\epsilon>0$, the optimal polynomial has the contacts of Section~11 for $x>x_c$. For $x<x_c$ it has in addition a lower double contact at $w=u+O(\epsilon^{m-1})$. Its signed quadrature weight is
+\[
+ -s^2\epsilon v_u\{1-x+O(\epsilon)\}.
+\]
+At equality this contact has zero weight. Uniformly on compact $x$ intervals,
+\[
+ \frac{G_s}{c_*\epsilon^m}=P_m(\max\{1,x\})+O(\epsilon).
+\]
+The constant part has a nonzero next-order slope. For $x_1,x_2$ in a fixed compact subset of $(-\infty,1)$,
+\[
+ G_s(x_2)-G_s(x_1)=\epsilon^{m+1}(x_2-x_1)(L_*+O(\epsilon)),\qquad L_*>0 .
+\]
+Here $G_s(x)$ denotes the normalized excess at $\tau=\tau_*-\epsilon x$.
+\end{theorem}
+
+\begin{proof}
+Add $s^2\eta$ times evaluation at $w$ to the original integral, with $w$ near $u$ and $\eta$ initially free. Apply the analytic node construction of Section~11 to this augmented functional. The first-order weights and velocities are unchanged, and the second-order test on $VR$ now adds $\eta V(w)R(w)$. Both implicit Jacobians remain invertible near the base point. Subtracting the added evaluation later will give the desired negative weight.
+
+Write $\eta=\epsilon v_u l$ and $h=x+l$. At $s=0$, the adjusted light node near one is
+\[
+ z=1+\epsilon(r/A)h+O(\epsilon^2+\epsilon|w-u|).
+\]
+Indeed test the second-order identity on $VH_*$. The term at $r$ vanishes, $L(H_*)=r$ and $v_uV(u)H_*(u)=r$. The coefficient of $z-1$ on the evaluation side is $A$. At $s=0$ the interpolant with that node is the tangent polynomial of Section~9, with tangency at $z$. The first-order coefficient in $s$ at the origin is $Z_*$, since the augmentation vanishes at $\eta=0$. Thus for $w=u+O(\epsilon)$, in coefficients,
+\[
+ Q=p+\epsilon^{m-1}\{h^{m-1}W+a Z_*+O(\epsilon)\}.
+\]
+These expansions are analytic after the indicated powers are removed. In particular at $\epsilon=0$ the interpolant is $p$ for any nearby $w$. Solve $Q'(w)=0$ first, using $p''(u)>0$. This yields $w=u+O(\epsilon^{m-1})$. Consequently
+\[
+ \frac{v_u(1+Q(w))}{\epsilon^{m-1}}
+ =mc_*\{(x+l)^{m-1}-1\}+O(\epsilon).
+\]
+The shift of the minimum costs only $O(\epsilon^{2m-2})$ before division. The equation of zero slack has a unique local analytic solution $l=1-x+O(\epsilon)$ since the derivative at $h=1$ is $mc_*(m-1)>0$. The expansions hold with derivatives on compact parameter ranges by analyticity. Hence $l$ decreases through zero at $x_c=1+O(\epsilon)$. With $l=0$ the original minimum slack changes sign at exactly this point, and stays positive for larger bounded $x$.
+
+Use the augmented branch below $x_c$ and the original one above it. On either selected branch $h\ge1-O(\epsilon)$, and the margins at zero and $b-s$ stay strictly inward by the signs in Section~13. The quadratic minimum near $u$ is now explicitly controlled. At the heavy double sites and $r$ the previous strict estimates persist. Near one, compare at equal offsets with the $s=0$ tangent polynomial for the same augmentation parameters. Its quadratic slack bound is of order $\epsilon^{m-2}$ since $z-1\asymp\epsilon$ there; the correction is $O(s)$ times the squared offset. All remaining constraints follow by compactness. The original weights retain their signs, and the extra evaluation has the required sign on the augmented branch. Exact quadrature now proves optimality. Equality forces the original interpolation data by strict signs and stationarity, hence the optimal polynomial is unique. At the switch the two constructions coincide.
+
+On the original branch the expansion in Section~13 gives $P_m(x)$ after normalization. On the new branch the envelope identity still holds since $Q'(w)=0$. In particular,
+\[
+ \partial_xG_s=\epsilon\{v_1(1-Q(1))+v_u(1+Q(u))\}.
+\]
+Here $h=1+O(\epsilon)$. For $m>2$ tangency gives
+$1-Q(1)=(m-1)V(1)h_1(r/A)^m\epsilon^m+O(\epsilon^{m+1})$,
+where $h_1$ is the coefficient of Section~9. Indeed the contact displacement is $(r/A)\epsilon+O(\epsilon^2)$, and the equal-offset correction is $O(s\epsilon^2)$. At $u$ the slack is $O(\epsilon^{2m-2})$. Thus $L_*=(m-1)v_1V(1)h_1(r/A)^m$. For $m=2$ the two contact displacements have first coefficients $r/A+a\nu_*$ and $-(W+aZ_*)'(u)/p''(u)$, respectively. Therefore
+\[
+ L_*=-\tfrac12 v_1 p''(1)(r/A+a\nu_*)^2
+ +\frac{v_u}{2p''(u)}((W+aZ_*)'(u))^2.
+\]
+Both formulas are strictly positive in the tested configurations. Integration from $x_c$ proves the constant leading value and the asserted slope estimate. Replacing $x_c$ by one in the leading formula is valid uniformly since $x_c-1=O(\epsilon)$.
+\end{proof}
+
+\paragraph{Direct bounds across the cutoff.}
+At $\epsilon=\tau_*/10^8$ we test $x=1/2,0,-1$ in each configuration. The predicted normalized constant is approximately $0.182733$ for $m=2$, and is $-3,-5$ for $m=4,6$. The supplement bounds the original optimal value using an approximate grid, without assuming that it solves the analytic equations. For the augmented functional choose the added positive mass to cancel the derivative weight at the light double node. The Section~10 upper bound for this functional plus the added mass bounds the original integral. For the lower bound, factor the known heavy and endpoint zeros out of the lower slack, orienting the factor to be nonnegative. Divide the residual by $(X-w)^2$, retaining its linear remainder. The quotient is positive by Bernstein subdivision. A uniform bound $e$ on the possible violation follows by multiplying the absolute remainder bound by a bound on the removed factor. The upper slack is checked separately. Dividing the interpolant by $1+e$ gives a feasible lower test. The nine normalized values differ from the predicted constants by less than $10^{-4}$. The six secant slopes relative to the predicted slope differ from one by less than $10^{-3}$. These tests certify value bounds; the proposed grid and weights themselves are not claimed to be the exact optimizers.
+
+\hd{Curvature and location of the switch}
+
+For fixed small $\epsilon>0$ write $F_\epsilon(x)=G_s/(c_*\epsilon^m)$ in the coordinates of Section~14. Right and left refer to increasing $x$, hence decreasing $\tau$.
+
+\begin{theorem}\label{jump}
+At the switch of Theorem~\ref{switch}, $F_\epsilon$ is continuously differentiable but not twice differentiable. Its one-sided curvatures satisfy
+\[
+ F_\epsilon''(x_c+)-F_\epsilon''(x_c-)=m(m-1)+O(\epsilon).
+\]
+In the original $\tau$ coordinate, the curvature of $\Delta$ on the smaller-$\tau$ side minus that on the larger-$\tau$ side is
+$s^2 c_*\epsilon^{m-2}\{m(m-1)+O(\epsilon)\}$.
+If $Q^0$ denotes the continuation without the extra contact and
+\[
+ Q^0(s,\epsilon)=p+\epsilon^{m-1}U+\epsilon^m R+O(\epsilon^{m+1})
+ \quad\text{at }x=1,\qquad U=W+aZ_*,
+\]
+where the second argument denotes $\delta$, then
+\[
+ x_c=1+\beta\epsilon+O(\epsilon^2),\qquad
+ \beta=-\frac{v_u}{m(m-1)c_*}
+ \left(R(u)-\mathbf1_{\{m=2\}}\frac{U'(u)^2}{2p''(u)}\right).
+\]
+\end{theorem}
+
+\begin{proof}
+Retain the auxiliary variable $l$ of Section~14 and solve stationarity at $w$ but do not yet impose contact. Let $H(x,l)$ be the normalized objective of this interpolant, adding $s^2\epsilon v_u l(1+Q(w))$ to the original excess before normalization. All derivatives below keep $\epsilon$ fixed. The augmented quadrature annihilates derivatives of the interpolant with respect to the parameters. The simple sites are fixed and the double sites are stationary. The explicit derivative from moving $w$ vanishes as well. Thus
+\[
+ H_l=\frac{v_u(1+Q(w))}{c_*\epsilon^{m-1}}
+ =m((x+l)^{m-1}-1)+O(\epsilon).
+\]
+The remainder holds with derivatives by the analytic factorization of Section~14. At the switch $H_l=0$, $H_{xl},H_{ll}=m(m-1)+O(\epsilon)$. In particular $H_{ll}>0$. On the right $F_\epsilon=H(x,0)$, and on the left $F_\epsilon=H(x,l(x))$ with $H_l=0$. Both derivatives equal $H_x$ at the join. Implicit differentiation gives the exact identity
+\[
+ [F_\epsilon'']_{\rm right-left}
+ =\left.\frac{H_{xl}^2}{H_{ll}}\right|_{(x_c,0)}.
+\]
+This argument applies to any such smooth reduction with one entering constraint, $H_{ll}>0$ and $H_{xl}\ne0$. The limiting constant here uses the particular slack expansion. Rescaling proves the claim for $\Delta$.
+
+At $x=1,l=0$ the stationary point is
+$w=u-\epsilon^{m-1}U'(u)/p''(u)+O(\epsilon^m)$.
+Evaluating the slack there subtracts
+$\epsilon^{2m-2}U'(u)^2/(2p''(u))$ to leading order relative to evaluation at $u$. Since $U(u)=0$, only $m=2$ retains this term at order $\epsilon^m$. Expanding $H_l(x_c,0)=0$ now gives $\beta$.
+\end{proof}
+
+\paragraph{Computing the correction without solving for the weights.}
+Here are details for reproducing $R$. Write $n=|I|+1$, $\phi(X)=X(X-b+s)(X-r)$, and take the $n+2$ original sites $t_i$ in $I\cup\{1,u,b\}$ with signed masses $M_i$ at $\delta=\epsilon$. Define
+\[
+ q_i=\frac{s}{M_i\phi(t_i)\prod_{j\ne i}(t_i-t_j)^2},\qquad
+ N(X)=\sum_{i<j}q_iq_j(t_i-t_j)^2\prod_{k\ne i,j}(X-t_k).
+\]
+The monic normalization of $N$ has the double nodes of the original branch as roots. Indeed the monic product of those nodes is orthogonal to degrees below $n$ for the weights $M_i\phi(t_i)$, since $D=2n+2$ and quadrature is exact. The associated moment determinant is nonzero: on the continued quadrature grid it is the squared Vandermonde times the product of the double-node weights multiplied by $\phi$ at those nodes. On the original grid its expansion by minors is the sum over $n$-subsets of the squared Vandermonde times the product of the selected weights. The same expansion with each summand multiplied by the monic product on the selected sites gives the orthogonal polynomial after division by the determinant: integrating against a monomial of degree below $n$ gives a determinant with a repeated row. Factoring out the full squared Vandermonde and all weights and indexing by the omitted pair yields the formula above. This proof also applies to signed weights.
+
+Each $q_i$ is analytic after cancellation. The determinant on the continued grid has order $s^2$ from the light double node. The product of all original modified weights has order $s^3$ from $1,u,b$. Hence the leading coefficient of $N$ has order $s$ and $N/s$ has an analytic nondegenerate limit. Expand $N/\epsilon^{m-1}=f+\epsilon g+\epsilon^2 h+\cdots$. At a simple root $j$ of $f$ the first two node corrections are
+\[
+ y_1=-g(j)/f'(j),\qquad
+ y_2=-\{h(j)+g'(j)y_1+f''(j)y_1^2/2\}/f'(j).
+\]
+At one let $p_k=p^{(k)}(1)/k!$. Matching the value and slope gives
+\[
+\begin{split}
+ R(1)&=-p_m y_1^m-y_1U'(1),\\
+ R'(1)&=-m(m-1)p_m y_1^{m-2}y_2-(m+1)p_{m+1}y_1^m-y_1U''(1).
+\end{split}
+\]
+At $I,b$ the order-$m$ data vanish for $m>2$ because the node motion starts at order $m-1$ and $2m-2>m$. For $m=2$ use the same Taylor formulas with derivatives at the respective sites, $y_1=-a,y_2=0$ at $b$, and no slope condition at $b$. The fixed endpoint values of $R$ vanish. These data uniquely determine $R$.
+
+\paragraph{Numerical checks.}
+The following entries are rounded. At $\epsilon=\tau_*/10^8$ we evaluated the continued original grid at $x=1+\beta\epsilon\pm10^{-13}$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule $m$ & $\beta$ & $\tau_*\beta$ & limiting jump\\\midrule
+2 & $-0.2124469431$ & $-1.010546908$ & 2\\
+4 & $-2.849463670\,10^{-8}$ & $-1.021050671$ & 12\\
+6 & $-1.581583345\,10^{-11}$ & $-0.5100329664$ & 30\\\bottomrule
+\end{tabular}
+\end{center}
+Root intervals are certified by opposite endpoint signs and degree counting for $N$. On the larger-$x$ side the weight signs and both full slack constraints pass. On the smaller-$x$ side an enclosed local minimum near $u$ violates the lower bound.
+
+For an additional diagnostic let $g_j$ denote the slope cardinal at each double node $t'_j$ on the continued grid and $\omega_j$ its value weight. Put $b_j=v_u g_j(w)$, $a_j=v_u g_j(u)-v_1g_j(1)$ and $k_j=-Q''(t'_j)/\omega_j$. At $l=0$,
+\[
+ (H_{xl},H_{ll})=\frac{s^2\epsilon^2}{c_*\epsilon^m}
+ \sum_j k_j(a_j b_j,b_j^2).
+\]
+Indeed differentiating quadrature on a fixed slope cardinal yields the node velocity after division by its weight. Differentiating stationarity supplies the factor $-Q''$ in the interpolant derivative. Terms involving $w'$ vanish at $l=0$ by stationarity. At the six test points $H_{xl}^2/H_{ll}$ differs from the corresponding limiting jump by less than $10^{-3}$. These are evaluations on the continuation, not enclosures of curvature at the exact finite switch. Section~16 certifies the entire interval. The mixed derivative uses the fixed site $u$ for the perturbation in $x$ and the moving site $w$ for the multiplier.
+
+\hd{Enclosing the switch at a fixed displacement}
+
+In this section $\epsilon=\tau_*/10^8$ in each of the three configurations, $s=m\rho_0\epsilon^{m-1}$, $x_0=1+\beta\epsilon$ and $d_0=10^{-13}$. The reciprocal masses and $\beta$ are specified by the formulas above, not by rounded decimal inputs.
+
+\begin{theorem}\label{certified}
+For each configuration in Section~13 there is exactly one switch on $|x-x_0|\le d_0$. The normalized value is continuously differentiable there. Its curvature jump $J_c=F_\epsilon''(x_c+)-F_\epsilon''(x_c-)$ at the switch and its location satisfy the following inclusive bounds:
+\begin{center}\small
+\begin{tabular}{rrr}
+\toprule $m$ & $10^{20}(x_c-1)$ & $10^{12}(J_c-m(m-1))$\\\midrule
+2 & $[-1010546899668,-1010546899667]$ & $[47390,47391]$\\
+4 & $[-1021050659356,-1021050659355]$ & $[266974,267468]$\\
+6 & $[-510032963321,-510032963320]$ & $[246972,424813]$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\noindent The computer-assisted proof is in Appendix~\ref{app:rectangle}.
+
+\hd{The first correction to the curvature jump}
+
+Write $M=m(m-1)$ and $t=L_*/c_*$. The finite jumps in Section~16 all exceed $M$. We compute the linear term and isolate the role of the masses.
+
+\begin{theorem}\label{signjump}
+For the three configurations of Section~13,
+\[
+ J_c=M+\epsilon J_1+O(\epsilon^2).
+\]
+In order $m=2,4,6$, the numbers $\tau_*J_1$ lie respectively in
+\[
+ (4.7390,4.7391),\qquad (26.7221,26.7222),\qquad (33.5892,33.5893).
+\]
+For the fixed sites of orders four and six, $J_1>0$ persists for any fixed positive heavy masses with the same regular switch. Here we require $H_*$ alone active at a positive finite cutoff, $C_3=0$, $E<0$, strict margins at zero and the moving endpoint at leading order near $x=1$, and the two analytic optimal branches of Section~14 with the indicated weight signs.
+\end{theorem}
+
+\begin{proof}
+The left branch has $F_\epsilon'=\epsilon t+O(\epsilon^2)$ near the join. The remainder can be differentiated in $x$ by the analytic construction in Section~14, so the left curvature is $O(\epsilon^2)$. On the continued right branch write
+\[
+ F_\epsilon'=m(x^{m-1}-1)+\epsilon\phi(x)+O(\epsilon^2).
+\]
+Matching first derivatives and then evaluating the right curvature at the moving join gives
+\[
+ M\beta=t-\phi(1),\qquad J_1=(m-2)(t-\phi(1))+\phi'(1).
+\]
+
+\paragraph{Orders at least four.}
+For even $m\ge4$ under the same branch hypotheses, write $P(X)=X(r-X)$, $D(X)=V(X)H_*(X)$ and $p_j=p^{(j)}(1)/j!$. We obtain
+\[
+ \phi(x)=(m+1)b_1x^m+2qx,\quad
+ b_1=\frac rA\left(\frac{p_{m+1}}{p_m}-\frac{V'(1)}{V(1)}
+ -\frac{r-2}{r-1}\right)+\frac{(m-1)(2r-1)}A .
+\]
+Indeed the pure profile term is $U f(1+r\delta/U)$ with $U=A-(2r-1)\delta$ by Section~9. Its relative linear correction is $b_1\delta$. The $s^2$ terms of Section~13 contribute only $O(\epsilon^{m-2})$ after normalization. It remains to compute the coefficient $q$ from the $s\delta^2$ term.
+
+Put $Z_\delta=\partial_s Q^0(0,\delta)$ and denote its derivative at zero by $\dot Z$. Differentiating the Hermite conditions gives
+\[
+ \dot Z=-\frac rA Z_*''(1)\frac{D}{D'(1)}.
+\]
+Indeed the heavy velocities are independent of $\delta$ at $s=0$, and the base polynomial differs from $p$ by $O(\delta^{m-1})$. Thus the differentiated data vanish at all fixed sites, including the value at $b$. At the light node $y$, $Z_\delta(y)=0$ and $Z_\delta'(y)$ is the negative node velocity in $s$ times the base curvature there, hence $O(\delta^{m-2})$. Differentiating in $\delta$ gives $\dot Z(1)=0$ and $\dot Z'(1)=-(r/A)Z_*''(1)$. These data determine the polynomial.
+
+Define $T=Z_*/(D(X)(X-1))$ by removable extension at one. The envelope identity of Section~13 and $v_u D(u)=r$ give
+\[
+ 2q=\frac a{c_*}v_u\dot Z(u),\qquad
+ q=\frac{mr}{A(u-1)}\frac{T(1)}{T(u)},\qquad
+ J_1=2(m+1)b_1+(m-2)t-2(m-3)q .
+\]
+Here $T(1)=Z_*''(1)/(2D'(1))$ and $r(u-1)T(u)=E<0$.
+
+\paragraph{Eliminating the masses from a lower bound.}
+The rational function is proper and its only possible poles are simple poles at $I$. In fact
+\[
+ T(X)=\sum_{i\in I}\frac{\alpha_i}{X-i},\qquad
+ \alpha_i=\frac{2Z_*'(i)}{V''(i)P(i)(i-1)^2}>0 .
+\]
+To see the sign, the polynomial $L_i$ of Section~6 is proportional to
+$X(X-1)(X-u)(X-r)(X-b)(X-i)\prod_{j\in I\setminus\{i\}}(X-j)^2$.
+Its derivative at $i$ before normalization is positive and that at $b$ negative. Thus $a_i=-BL_i'(b)>0$ and $Z_*'(i)=a_i\kappa_i/m_i>0$.
+
+For $i>u$ the ratio $(u-i)/(1-i)$ is at most $R=(\max I-u)/(\max I-1)$, multiplying a negative summand at $u$. For the sole site below one the ratio exceeds one and the summand is positive. Consequently $T(1)\ge R T(u)$, so $T(1)/T(u)\le R$. Hence
+\[
+ \frac{A J_1}{r}\ \ge\
+ 2(m+1)\frac{A b_1}r+(m-2)\frac{At}r-\frac{2m(m-3)}{u-1}R .
+\]
+The right side uses only the sites and the normalized polynomial since $At=(m-1)v_1V(1)(r-1)$. Interval evaluation gives lower bounds $127$ and $293$ for orders four and six. This test does not assume a uniform range of $\epsilon$ across masses.
+
+\paragraph{Order two and interval checks.}
+Write $R_x$ for the coefficient of $\epsilon^2$ in $Q^0(a\epsilon,\epsilon x)$ when $m=2$. Analyticity makes it quadratic at most in $x$. Thus
+\[
+ \phi(x)=\frac{v_u R_x(u)-v_1R_x(1)}{c_*},\qquad
+ J_1=\frac{\phi(2)-\phi(0)}2 .
+\]
+The evaluations use the analytic continuation, so feasibility at zero is unnecessary. The script \texttt{family/sign.py} uses the node expansion of Section~15 with $\delta=\epsilon x$ and matches Hermite data through second order. For higher orders it evaluates the residue ratio through $Z_*''(1)$ and $Z_*(u)$. Integer interval comparisons give the stated enclosures and check compatibility with the independently computed shift $\beta$.
+\end{proof}
+
+\paragraph{A second finite scale.}
+At $\epsilon=\tau_*/(2\cdot10^7)$, repeating the test in Appendix~\ref{app:rectangle} with the radius of Section~16 gives the following intervals for $(J_c-M)\tau_*/\epsilon$ in increasing order of $m$:
+\[
+ [4.73904,4.73905],\quad [26.72039,26.72385],\quad [33.58062,33.59791].
+\]
+In \texttt{family/scale.py} the second derivative of the Hermite correction at the light double node is evaluated by the product rule on the factored basis to reduce interval widening. These checks concern individual displacements only.
+
+\hd{A positive correction at every even order above two}
+
+The geometry test of Section~17 can be resolved without computing the sites. The key is that the absolute derivative has the same integral between successive extrema. This controls both gaps adjacent to the flat contact at one.
+
+\begin{theorem}\label{allorders}
+Let $m\ge4$ be even. Take any choice of sites and polynomial satisfying Section~5 and any fixed positive heavy masses satisfying the regular switch hypotheses of Theorem~\ref{signjump}. Then
+\[
+ \frac{A J_1}{r}>m^2-m-2-\frac{18}{m-1}\ \ge\ 4 .
+\]
+In particular $J_c>m(m-1)$ for all sufficiently small positive $\epsilon$ for each such configuration. The assertion concerns the sign at a regular switch. It does not assert existence of such masses at every order.
+\end{theorem}
+
+\begin{proof}
+Write $e=1-a_1$, $d=u-1$, and $d_j=a_j-1$ for $3\le j\le N$, so $d_3=d$. We first prove
+\[
+ e>\frac{m-1}{2m+1},\qquad d>\frac17 .
+\]
+After division by the same positive constant $C\prod_{j=3}^N d_j$, the absolute derivative at $1-z$ and $1+z$ respectively is
+\begin{align*}
+ f_-(z)&=z^{m-1}(1-z)^{m+2}|e-z|\prod_{j=3}^N(1+z/d_j),\quad 0\le z\le1,\\
+ f_+(z)&=z^{m-1}(1+z)^{m+2}(e+z)\prod_{j=3}^N(1-z/d_j),\quad 0\le z\le d .
+\end{align*}
+By the alternating values and monotonicity on the three intervals,
+\[
+ \int_0^e f_-=\int_e^1 f_-=\int_0^d f_+ .
+\]
+
+\paragraph{Left gap.}
+Suppose $e\le(m-1)/(2m+1)<1/2$. For $0<y<e$, the logarithm of the ratio of the factors $z^{m-1}(1-z)^{m+2}$ at $e+y$ and $e-y$ is
+\[
+ 2\left((m-1)\operatorname{arctanh}(y/e)
+ -(m+2)\operatorname{arctanh}(y/(1-e))\right)>0 .
+\]
+Indeed $\operatorname{arctanh}(v)/v$ increases strictly on $(0,1)$ by its power series, and $(m-1)/e\ge(m+2)/(1-e)$. The absolute linear factors agree and every remaining factor increases. Thus the integral from $e$ to $2e$ already exceeds that from zero to $e$, a contradiction.
+
+\paragraph{Right gap.}
+Suppose $d\le1/7$. Then $e<1$ and the factor $1-z/d$ give
+\[
+ \int_0^1 f_-=2\int_0^d f_+
+ \le \frac{2(8/7)^{m+3}}{7^m m(m+1)} .
+\]
+On $[1/4,3/5]$ keep the factor $1+z/d\ge1+7z$ and bound the remaining product from below by one. There $z(1-z)\ge3/16$ and
+$w(z)=z^3(1-z)^6(1+7z)$ is log concave, so its minimum is attained at an endpoint. The integral of $|e-z|$ on an interval is at least one quarter of its squared length, by minimizing at the midpoint. Consequently
+\[
+ \int_0^1 f_-\ge
+ (3/16)^{m-4}\min\{w(1/4),w(3/5)\}\frac{(7/20)^2}{4}.
+\]
+At $m=4$ this lower bound is $34398/244140625$, exceeding the upper bound $1048576/9886633715$. At each increment of $m$ the lower bound scales by $3/16$ while the upper bound scales by less than $8/49<3/16$. This proves the second gap estimate.
+
+\paragraph{Substitution into the jump.}
+Let $G=\sum_{j=4}^{N-1}1/d_j$. Logarithmic differentiation of $p'(X)/(X-1)^{m-1}$ and $V(X)$ at one gives
+\begin{align*}
+ \frac{p_{m+1}}{p_m}&=\frac{m}{m+1}
+ \left(m+2+\frac1e-\frac1d-G-\frac1{b-1}\right),\\
+ \frac{V'(1)}{V(1)}&=\frac2e-2G-\frac1{b-1}.
+\end{align*}
+Also $At/r=(m-1)(2+1/d-1/r)$ by the Lagrange formula for $v_1$. Replacing the upper bound $R$ of Section~17 by one weakens the estimate strictly. Substitution yields
+\begin{align*}
+ \frac{AJ_1}{r}>&\ C_m-\frac{2(m+2)}e-\frac{(m-2)(m+1)}d\\
+ &+2(m+2)G+\frac2{b-1}+\frac{2(m+1)}{r-1}-\frac{Y_m}r ,
+\end{align*}
+where $Y_m=2(m^2-1)+(m-2)(m-1)$ and $C_m=2m(m+2)-2(m+1)+2Y_m$.
+There are $2m-1$ summands in $G$, each exceeding $1/(r-1)$. Thus the second line exceeds $(m^2+11m)/r>0$. Dropping it and applying the two gap estimates gives
+\[
+ \frac{AJ_1}{r}>
+ C_m-\frac{2(m+2)(2m+1)}{m-1}-7(m-2)(m+1)
+ =m^2-m-2-\frac{18}{m-1}.
+\]
+This expression increases from four. Since $A,r>0$, the expansion in Section~17 proves the claim.
+\end{proof}
+
+\paragraph{Scope and checks.}
+The bound is on the scaled coefficient, with no common displacement interval claimed. For $m=2$ the expansion contains additional terms and the argument does not apply. The proof above is analytic. The scripts \texttt{family/all\_orders.py} and \texttt{family/gap.py} check the rational inequalities and algebra, then compare the substituted expression with the original jet formula at orders four and six.
+
+\division{IV}{Realization and the number of masses}
+\hd{Realizing the switch and cancelling the cubic}
+
+Two existence questions are distinct. For the curvature jump one may subtract any term independent of $x$ at fixed $\epsilon$. For the level of the original excess this freedom is lost. We first construct the switch at all even orders above two, then impose the extra level condition in a degree-36 example.
+
+\begin{theorem}\label{realize}
+For any Section~5 configuration with even $m\ge4$, prescribe $\tau_0,\lambda,\gamma>0$. Keeping arbitrary positive masses on $I$ outside its last four sites, one can choose positive masses on those four sites so that
+\[
+ \mathcal D(R)=\tau_0 L(R)+\lambda R(1)-\gamma R(r)
+ \qquad(\deg R\le3,\ R(0)=0),\qquad E<0 .
+\]
+Then $\tau_*=\tau_0$, $H_*$ alone is active and $A=\lambda(r-1)$. For $s=(-mc_*/E)\epsilon^{m-1}$ there is a unique local switch near $x=1$ for all sufficiently small $\epsilon>0$. The original normalized value has the curvature jump and strict lower bound of Sections~17--18, whether or not $C_3$ vanishes.
+\end{theorem}
+
+\begin{proof}
+Use $z_i=1/m_i$ and the coefficients $d_i$ of Section~12. Any three sites of the last block give an invertible system for $\mathcal D$ since the columns are nonzero multiples of evaluations on quadratics. Set the fourth reciprocal initially to one and solve over the reals. Add a positive multiple of the block vector $v$ of Section~12. Its four entries are strictly positive by alternation and its contribution to $\mathcal D$ is zero by interpolation. All reciprocals are therefore positive for sufficiently large multiples.
+
+For $m\ge4$ the Hermite polynomial $Z_*$ equals $Z$ as in Section~13, independently of cubic cancellation. In Section~17 each residue $\alpha_i$ is a strictly positive constant times $z_i$, since $Z_*'(i)=a_i\kappa_i z_i$. Consequently
+\[
+ E=r(u-1)\sum_{i\in I}\frac{\alpha_i}{u-i}
+\]
+decreases strictly to minus infinity along this direction: all four sites exceed $u$. Here the residue identity uses only the Hermite data. It precedes any assertion of optimality. The functional $\tau_0L-\mathcal D$ vanishes on $H_*$ and is strictly positive on $F,G,M$ by evaluation at one and $r$. The ray test and evaluation on $P$ give the stated cutoff and $A$.
+
+We check the remaining local conditions explicitly. Since $T(0)<0<T(b)$ for the rational function of Section~17, the factorization $Z_*=VP(X-1)^2T$ gives $Z_*'(0)<0$ and $Z_*'(b)<0$. Thus both endpoint slopes in Section~13 are positive, as are their intercepts from $W$. The weights at one and $r$ after scaling are $\lambda/V(1)>0$ and $-\gamma/V(r)>0$. The analytic node construction of Sections~11 and 14 applies: the heavy diagonal entries are nonzero, the light derivative equation has derivative $-\lambda/V(1)$, and stationarity near $u$ has derivative $p''(u)>0$. With the augmentation of Section~14 the scaled slack is
+\[
+ m((x+l)^{m-1}-1)+O(\epsilon)
+\]
+with derivatives, since $v_uW(u)=mc_*$ and $aE=-mc_*$. Its two first partial derivatives are positive near $(1,0)$, giving the unique join and the positive multiplier on the left. The endpoint inequalities just proved, the strict heavy curvatures and the equal-offset estimate at one ($s=o(\epsilon^{m-2})$) give feasibility as in Section~14. Signed quadrature gives optimality.
+
+Finally use $\widetilde G_s=G_s-sC_3$, with $C_3$ evaluated at the cutoff. This removes the constant-in-$\delta$ linear term of the analytic continuation in Section~13. Neither the optimizer nor any $x$ derivative changes. The remaining $s^2$ terms after scaling are $O(\epsilon^{m-2})$ with derivatives. Thus the proofs of Sections~17--18 apply to the curvature without a cancellation hypothesis. No sign conclusion for the uncentered level follows.
+\end{proof}
+
+\paragraph{Construction checks.}
+For $\tau_0=\lambda=\gamma=1$ with other free masses one, \texttt{family/construct.py} checks orders four, six and eight. It uses the first three columns of the block, then adds a multiple exceeding all positivity and $E$ thresholds. The checks use the three monomials $X,X^2,X^3$.
+
+\begin{theorem}\label{eight}
+At $m=8$ there are positive masses realizing the switch with $C_3=0$. For the choice below,
+\[
+ 188.395<\tau_*J_1<188.396,\qquad -1.560<\tau_*\beta<-1.559 .
+\]
+\end{theorem}
+\begin{proof}[Computer-assisted proof]
+Use the ordered Section~5 solution enclosed by \texttt{family/precise8.json} and \texttt{family/eight.py}. The 19 sites before rescaling have enclosing radius $10^{-260}$ about the stored centers truncated to the binary grid. The preconditioned integral equations pass the contraction and inclusion tests of the earlier examples. All signs and bounds below use integer interval endpoints.
+
+Begin with unit reciprocals on $I$ and add $z$ to the reciprocal at $a_5$. Let $z_F,z_H$ be the zeros of the affine functions $\mathcal D(F),\mathcal D(H_*)$ along this line. Use $z=(z_F+z_H)/2$. The script checks strict inactivity of $F,G,M$ at $\tau_*=\mathcal D(H_*)/r$, with $\tau_*/10^{13}\in(3815,3816)$ and $A/10^{14}\in(3647,3648)$. Denote the resulting vector and baseline by $z^0,K_0$.
+
+With the last normalized block direction $n$ of Section~12 take $z^0+100K_0\theta n$. This keeps $\mathcal D$ fixed and gives $K=K_0(1+100\theta)$. At $\theta=0,1$ respectively the cubic lies in
+\[
+ (-8278,-8277)\,10^{42},\qquad (2127,2128)\,10^{46}.
+\]
+In contrast, using the first block at the same increment gives a positive value in $(8934,8935)\,10^{54}$. We therefore use the base and last block, without imposing equal baselines. The polynomial in $\theta$ has degree at most two. Opposite endpoint signs give a unique simple interior zero. Reconstructing the quadratic from its values at $0,1/2,1$ encloses that zero in
+$(0.040097846,0.040097847)$. Use the exact root. At this point $E/10^{26}\in(-3326,-3325)$, so the branch argument above applies. The jet and matching formulas of Section~17 give the stated intervals and $527.672<AJ_1/r<527.673$.
+\end{proof}
+
+Theorem~\ref{eight} gives asymptotic coefficients. Section~21 treats a fixed displacement for these masses, and Section~22 gives the general construction.
+
+\hd{Cancelling the cubic at a common baseline}
+
+The last five sites of $I$ suffice in seven enclosed examples. The following test involves only the geometry. In particular, it separates the question of signs from the choice of a starting mass vector.
+
+\begin{theorem}\label{five}
+Let $m\ge4$ be even. For four consecutive sites $B'$ of $I$ strictly above $u$, use the normalized kernel vector $n$ of Section~12, reversing the overall sign before normalization if needed to make its entries positive on the block. Define
+\begin{align*}
+ U_i&=\frac1{2i}+\sum_{j\in I\setminus\{i\}}\frac1{i-j}
+ -\frac12\left(\frac1{i-1}+\frac1{i-u}+\frac1{i-r}\right)
+ -\frac{p'''(i)}{6p''(i)},\\
+ \alpha(B')&=\sum_{i\in B'} a_i^3 n_i^2 p''(i)
+ \left(U_i+\sum_{j\in B'\setminus\{i\}}\frac1{i-j}\right),
+\end{align*}
+where $a_i=-B L_i'(b)$ is the slope coefficient of Section~6. If two such blocks have opposite signs of $\alpha$, then from any positive masses with $H_*$ alone active at a positive finite cutoff, every sufficiently large prescribed increase of $K$ admits a positive mass vector with unchanged $\mathcal D$, $C_3=0$ and $E<0$. Only the union of the blocks need change. The two blocks ending at the penultimate and last sites of $I$, respectively, meet the test for the enclosed configurations of each even order from four through sixteen.
+\end{theorem}
+
+\begin{proof}
+We compute the coefficient of $\ell^2$ in $C_3(z+\ell n)$ using the Hermite data of Section~11. Write $[f]_i$ for the logarithmic derivative at $i$ after removing all factors $X-i$ from $f$. Put
+\[
+ F_0=XV,\qquad g=(r-X)(X-1)^2,\qquad
+ \Phi=F_0(X-1)(X-u)(X-r)
+\]
+where juxtaposition denotes multiplication. Let $D_i=d_i n_i$ with $d_i$ from Section~12, and $h_i^\circ=\sigma_i a_i n_i$. The coefficient $Z^\circ$ of $\ell$ in $Z$ has the representation
+\[
+ Z^\circ=F_0 g\sum_{i\in B'}\frac{c_i^\circ}{X-i},\qquad
+ c_i^\circ=\frac{-2h_i^\circ p''(i)}{iV''(i)g(i)} .
+\]
+This follows by matching slopes as in Section~17. In particular
+$D_i g(i)c_i^\circ=a_i^3 n_i^2 p''(i)$.
+
+In the cubic formula the terms $-a_iY'(i)$ cancel the slope terms in $N(Y)$ of Section~11. Its value weight at $i$ is
+$a_i(1/(b-i)-[\Phi]_i)$: the value cardinal is
+$L_i(X)(1/(X-i)-[\Phi]_i)$, and only its derivative at $b$ contributes to $N$. Since $Y(i)=h_i^2p''(i)/2$, the resulting quadratic coefficient is
+\[
+ \sum_{i\in B'} D_i\frac{(Z^\circ)''(i)}{iV''(i)}
+ +\sum_{i\in B'} a_i^3n_i^2p''(i)
+ \left(\frac{1/(b-i)-[\Phi]_i}{2}-\frac{p'''(i)}{6p''(i)}\right).
+\]
+Indeed the $Y'(b)$ terms also cancel, $Y(b)$ has degree at most one in $\ell$, and the explicit cutoff term is linear at most.
+
+For the first sum, the partial fraction identity
+$\sum_j D_j/(X-j)=c/\prod_{j\in B'}(X-j)$ follows from the block definition. Comparing constant Laurent coefficients at $i$ gives
+\[
+ \sum_{j\ne i}\frac{D_j}{j-i}=D_i\sum_{j\ne i}\frac1{i-j}
+\]
+with sums over the block. Also $\sum_j D_j S(j)=0$ for quadratics. Applying this to $(g(X)-g(i))/(X-i)$ gives
+\[
+ \sum_{j\ne i}\frac{D_jg(j)}{j-i}
+ =D_i\left(g(i)\sum_{j\ne i}\frac1{i-j}-g'(i)\right).
+\]
+Expanding $Z^\circ$ at each site and gathering the coefficient of $c_i^\circ$, the $g'$ terms therefore cancel. The first sum becomes
+$\sum_i D_i g(i)c_i^\circ([F_0]_i+\sum_{j\ne i}1/(i-j))$.
+Combining the two sums yields the displayed formula for $\alpha$. In particular the term $1/(2(b-i))$ cancels the contribution of $b$ in $[F_0]_i/2$.
+
+Along either direction $E$ decreases strictly by Section~19. Hence for sufficiently large common $\ell$ both endpoints have $E<0$ and their cubics have opposite signs. The entire reciprocal segment preserves $\mathcal D$, $K=K_{\rm base}+\ell$, positivity and $E<0$. Its unique interior cubic zero is simple. Theorem~\ref{realize}'s local branch argument applies there.
+
+\paragraph{Interval checks.}
+The script \texttt{family/blocks.py} checks the formula against second differences of the original Hermite calculation for $m=4,6,8$. For $m=10,12,14,16$, \texttt{family/higher.py} certifies ordered nodes by the same contraction test from the stored centers, then directly evaluates the block formula by integer intervals. The entries below are rounded for display. Signs are checked before rounding.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule $m$ & penultimate block & last block\\\midrule
+4 & $-2.03246\,10^{-9}$ & $2.01161\,10^{-9}$\\
+6 & $-7.83154\,10^{-13}$ & $4.71290\,10^{-13}$\\
+8 & $-2.30891\,10^{-16}$ & $1.24188\,10^{-16}$\\
+10 & $-7.20806\,10^{-20}$ & $3.57184\,10^{-20}$\\
+12 & $-2.38226\,10^{-23}$ & $1.07648\,10^{-23}$\\
+14 & $-8.20376\,10^{-27}$ & $3.30825\,10^{-27}$\\
+16 & $-2.90738\,10^{-30}$ & $1.01606\,10^{-30}$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+Combining this with the prescribed-cutoff construction gives cancellation for any positive cutoff at these seven geometries. The sign pattern for arbitrary even $m$ remains open. The next check uses the specific root of Theorem~\ref{eight}, not the new segment.
+
+\hd{A finite displacement at order eight}
+
+\begin{theorem}\label{finiteeight}
+For the precise masses of Theorem~\ref{eight}, set $\epsilon=\tau_*/10^8$, $s=(-8c_*/E)\epsilon^7$, $x_0=1+\beta\epsilon$. On $|x-x_0|\le4\cdot10^{-15}$ there is a unique switch. Its position and normalized curvature jump satisfy
+\begin{align*}
+ -1559835954295&\le10^{20}(x_c-1)\le-1559835954294,\\
+ 1883905&\le10^{12}(J_c-56)\le1884003 .
+\end{align*}
+\end{theorem}
+\noindent The computer-assisted proof is in Appendix~\ref{app:orderEight}.
+
+\hd{Cubic cancellation at every even order above two}
+
+We relax adjacency in the block test. For large orders a separated fourth site determines the sign. This avoids extrapolating the five-site pattern of Section~20.
+
+\begin{theorem}\label{universal}
+For every even $m\ge4$ and every prescribed $\tau_0,\lambda,\gamma>0$, the realization of Theorem~\ref{realize} can be made with $C_3=0$ and $E<0$, keeping its prescribed $\mathcal D$. More precisely, from any positive starting masses with $H_*$ alone active at a positive finite cutoff, every sufficiently large prescribed increase of $K$ allows this cancellation at unchanged $\mathcal D$, by changing at most five masses on $I$. The required increase may depend on the starting data. The same five sites suffice to prescribe the functional and achieve cancellation, leaving all other masses on $I$ fixed.
+\end{theorem}
+
+\begin{proof}
+The interpolation proof of Theorem~\ref{five} only requires that the four selected sites lie above $u$ and that their original indices alternate in parity. Indeed $d_i$ then alternates in sign, giving a positive kernel vector after a common sign choice. No other step requires adjacency. We seek two such selections with opposite signs.
+
+\paragraph{Reducing the sign test.}
+Rescale the horizontal coordinate so that $r=1$ for this proof, and denote the rescaled $a_2$ by $c$. Use the same letters for the rescaled sites and polynomial. For a selection $B'$ put
+\[
+ H_i=U_i+\sum_{j\in B'\setminus\{i\}}\frac1{i-j},\qquad
+ W_i=\frac{i^{m+1}(i-c)^m(i-u)^2(1-i)}
+ {\prod_{j\in I\setminus\{i\}}|i-j|}.
+\]
+Here $U_i$ uses $c,1$ in place of the original $1,r$. The sign sought is that of
+\[
+ \sum_{i\in B'}\frac{\operatorname{sgn}(p''(i))W_i H_i}
+ {\prod_{j\in B'\setminus\{i\}}(i-j)^2}.                         \tag{22.1}
+\]
+Indeed set $V_i=(b-i)\prod_{j\in I\setminus\{i\}}(i-j)^2$.
+The slope cardinal in Section~17 gives $a_i$ (the slope coefficient) proportional to
+$1/(V_i i(i-c)(i-u)(1-i))$ on the selected sites, with a common positive factor. Substituting the block vector leaves the magnitude $|p''(i)|/(a_i V_i^2 i^2)$ apart from the squared block denominator and a common factor. The derivative product of Section~5 gives exactly the stated $W_i$ up to scale. All rescaling factors are common and positive.
+
+\paragraph{A barrier for the nonreal roots.}
+Counting multiplicities gives
+\[
+ 1-p(x)=C_0 x^{m+3}(x-c)^m(1-x)
+ \prod_{j=2}^{m+1}(x-a_{2j})^2,\quad C_0>0 .
+\]
+Write $1+p(x)=C_1 R(x)\prod_{j=0}^{m+1}(x-a_{2j+1})^2$ with $R$ monic of degree $2m$. Every root of $R$ has real part strictly below $u$. In fact on $\Re z=u$, $|1-p(z)|>2$ except at $u$, by the real factorization. For $0<h<2$ the number of roots of $1-p=h$ to the right of this line is therefore constant, equal to $2m+1$ by taking $h$ near zero. Each interval from $u$ through the successive extrema to one already contributes one such real root. As $h$ tends to two, these roots approach $u$ and the odd sites to its right, whose double multiplicities are exact. No additional root strictly to the right is possible by continuity, and the line contains no other root.
+
+On $(u,1)$ let $f=|p'|/\sqrt{1-p^2}$ with removable extensions. Factoring yields
+\[
+ f(x)^2=C_2\frac{x^{m+1}(x-c)^{m-2}}{(1-x)R(x)},\qquad
+ W_i=C_3' i^{m+2}(i-c)^{m+1}(i-u)^3(1-i)^2(b-i)R(i)
+\]
+with positive constants. For the second identity use $|p''(i)|=f(i)^2$ in the derivative product. The barrier gives $0<R'/R\le 2m/(x-u)$ there, by summing real parts of reciprocal differences. Taylor expansion gives $p'''(i)/(3p''(i))=f'(i)/f(i)$. Thus
+\[
+ U_i=\frac{f'(i)}{f(i)}-\frac{m+3/2}{i}
+ -\frac{m-1/2}{i-c}-\frac{3}{2(i-u)}
+ +\frac1{b-i}+\frac1{2(1-i)} .
+\]
+In particular $U_i\le -m+2/(b-i)$.
+
+\paragraph{Separated selections for $m\ge120$.}
+In the coordinate $\theta=\arcsin\sqrt{x}$ successive extrema are at least
+$h=\pi/(8m+8)>0.389/m$ apart. To see this, $p(\sin^2\theta)$ has trigonometric degree $n=8m+8$ since $\sin^2\theta=(1-\cos(2\theta))/2$, and norm one. Its derivative has magnitude at most $n\sqrt{1-p^2}$ in this coordinate. Indeed scale the trigonometric polynomial by a factor just below one. A strict violation would persist and comparison with a shifted cosine of frequency $n$ matching the value and derivative sign would give at least three crossings in the containing cosine half-wave and one in each other half-wave, impossible for degree $n$ over a full period. Integrating the phase gives the spacing $\pi/n$. Two sites $k$ steps apart thus differ in $x$ by at least $\sin^2(kh)$, by the difference formula for squared sines.
+
+Choose the smallest odd $q\ge m/20$, the smallest odd $k\ge5\sqrt m$ and the smallest odd $l\ge0.65m$. Use the five sites of indices
+\[
+ 4,\quad 4+q,\quad 4+2q,\quad N-k-l,\quad N-k.
+\]
+Call them $x_1,x_2,x_3,y,z$ in that order. Their parities alternate. Compare the first four and last four, which share three sites. In each selection denote the rightmost site by $t$. We show that its summand in (22.1) dominates in magnitude.
+
+\paragraph{Spacing bounds.}
+Put $d=0.389$ and write $\theta_v=\arcsin\sqrt v$. For $i=x_1,x_2,x_3$ we have
+\[
+ y-i>3/40,\quad z-i>1/4,\quad i/y<0.71,\quad
+ z-y>1/17,\quad b-z>3/m.
+\]
+Here are details of the estimates. With
+\[
+ A_0=d(1.9-5/m),\qquad B_0=d(0.65+5/\sqrt m+4/m),
+\]
+the index gaps give $\theta_y-\theta_i>A_0-B_0$ and
+$\theta_z-\theta_i>A_0-d(5/\sqrt m+2/m)$.
+The squared sines of these lower bounds exceed $3/40$ and $1/4$ respectively. Since $\theta_y\le\pi/2-d(k+l)/m$, use the sharper pair of bounds
+\[
+ \theta_y-\theta_i>A_0-d(k+l)/m,\qquad
+ \frac{i}{y}\le\frac{\cos^2 A_0}{\cos^2(d(k+l)/m)}
+ \le\frac{\cos^2 A_0}{\cos^2 B_0}<0.71.
+\]
+Indeed $\sin(\theta-a)/\sin\theta$ increases with $\theta$ for fixed positive gap $a$. The last two spacings follow from angular gaps at least $0.65d$ and $5d/\sqrt m$. The spacings among the first three exceed $1/3000$, and every successive spacing exceeds $1/(7m^2)$, by using $d/20$ and $d/m$ respectively. All these elementary bounds follow from $\sin v\ge v-v^3/6$ and $1-v^2/2\le\cos v\le1-v^2/2+v^4/24$ at the indicated lower or upper bounds.
+
+\paragraph{Dominance in the two selections.}
+In the first selection $H_y<-m+34+40$ since $b-y>1/17$. In the second $H_z<-m+2m/3+17+8$. Thus $H_t<-m/10$ in both. For the first three sites the formula for $U_i$, $R'/R\le2m/(i-u)$ and the successive spacing bound give $|H_i|<100m^3$. For $y$ in the second selection the same estimate improves to $|H_y|<100m$: the distances from $0,c,u$ exceed $3/40$, those from $b,1$ exceed $1/17$, and the three block distances exceed $1/17$.
+
+For any selected $i<t$ the increasing factor $R$ and $(i-c)/(t-c)\le i/t$ give
+\[
+ W_i/W_t\le (i/t)^{2m+2}(m/3)^3 .
+\]
+For $i$ among the first three sites the ratio of the squared block denominator at $t$ to that at $i$ is at most $3000^4$ after cancelling the shared pair. Relative to the absolute contribution at $t$, the total absolute contribution from these earlier sites is at most
+\[
+ 3(0.71)^{2m+2}(m/3)^3\,3000^4\,1000m^2<10^{-6}.
+\]
+This bound decreases from $m=120$ onward.
+
+It remains to bound the contribution of $y$ when $t=z$. Put $C=0.65d$. The same angular comparison gives
+\[
+ \sqrt{y/z}\le \cos C-\tan(5d/\sqrt m)\sin C
+ <0.969-\frac{5d}{4\sqrt m}.
+\]
+Here $\cos C<0.969$ and $\sin C>1/4$. The denominator ratio now is at most $14^4$ since $y-x_j>3/40$. On the intervals $[120,180)$, $[180,360)$ and $[360,\infty)$ respectively use $y/z<\rho$ with $\rho=0.873,0.892,0.94$, obtained by bounding $\sqrt m$ above by 14 and 19 on the first two intervals and dropping the negative term on the third. The contribution relative to that at $z$ is bounded by
+\[
+ \rho^{2m+2}(m/3)^3\,14^4\,1000<1/50 .
+\]
+For each fixed $\rho$ the bound decreases on its interval, so it suffices to test the left endpoint. All rational comparisons are recorded in \texttt{family/five48.py}. The total relative contribution is less than one. Thus the signs are those of $-p''(y)$ and $-p''(z)$, which are opposite.
+
+\paragraph{The remaining orders.}
+Section~20 covers $4,6,\ldots,16$. For $18,20,\ldots,120$ we certify the same two consecutive blocks using (22.1). We include details of the shorter node certificate in \texttt{family/bridge.py}.
+Write $t_0=0,t_1=c,\ldots,t_{m+1}=a_{2m+2},t_{m+2}=1$ for the distinct zeros of $1-p$, with weights $w=(m+3,m,2,\ldots,2,1)$. Between each pair there is a unique maximizer $y_j$ of
+$P(x)=\prod_k|x-t_k|^{w_k}$, since the logarithmic derivative is strictly decreasing from positive to negative infinity. Solve
+\[
+ \log P(y_j)-h_0=0
+\]
+for the interior $t_k$ and common log height $h_0$. The solutions give $p=1-2P/\exp(h_0)$ on the interval. The even interior multiplicities make this a polynomial there.
+
+For clarity these ordered nodes are unique. The map from the open simplex of interior sites to the successive differences of log heights has nonsingular derivative. Indeed the augmented Jacobian has rows $(-w_k/(y_j-t_k),-1)$ by stationarity. A rational function with those simple poles and a constant term vanishing at every $y_j$ has zero numerator by degree. The difference map is proper: on approaching the boundary some height tends to zero while another stays bounded below along a subsequence with a positive limiting gap. Thus the log differences cannot stay bounded. A proper local diffeomorphism onto Euclidean space is a covering (its image is open and closed, and compactness excludes extra sheets near a finite fiber). Since the simplex is connected and the target simply connected, it has one sheet.
+
+\paragraph{Integer verification.}
+The file \texttt{nodes.json} lists alternating trial $y,t$ coordinates in units of $10^{-40}$. All adjacent gaps exceed $10^{-5}$. The script checks that each trial logarithmic derivative has magnitude below $10^{-30}$ by bounding integer division errors, and the largest trial height divided by the smallest is less than $1+10^{-30}$ by integer products. At fixed trial $t$, the actual maximizing points are within $10^{-30}$ of their trials since the negative log second derivative is at least one. The change of log height is at most $10^{-60}$. With $h_0$ the first trial log height the initial residual norm is below $2\cdot10^{-30}$.
+
+Let $J_0$ be the augmented matrix using trial $y,t$. Its inverse has maximum row sum at most $10^5$. Indeed put $D(X)=\prod_{k=1}^{m+1}(X-t_k)$ and $Y(X)=\prod_j(X-y_j)$ using trial points. For data $v_j$ interpolate the rational function
+\[
+ \frac{Y(X)}{D(X)}\sum_j\frac{D(y_j)}{Y'(y_j)}\frac{v_j}{X-y_j}.
+\]
+The factors $D(y_j)/Y'(y_j)$ are positive and sum to one by interlacing and partial fractions. Each residue of $Y/D$ has magnitude at most one by pairing the distances to the interlacing sites on either side, leaving two distances at most one. Thus the constant term at infinity and the residues divided by the weights give the asserted bound.
+
+On the closed sup ball of radius $10^{-20}$ each maximizer moves by at most this radius from its true center, since implicit differentiation gives nonnegative derivatives in the sites summing to one when both endpoints are included. Reciprocal differences in the Jacobian thus change by at most $3\cdot10^{-10}$ each before weighting. Since $\sum w_k\le484$, the derivative norm of the fixed point map with frozen inverse $J_0^{-1}$ is below $0.02$. Its initial step is below $2\cdot10^{-25}$. Contraction proves inclusion and existence. Using radii $2\cdot10^{-20}$ for all coordinates, the script verifies opposite signs for all 52 orders by outward integer intervals. Each absolute sum exceeds $0.23$ times the sum of absolute terms. Order 120 is covered by both methods. The same script also checks orders 4 through 16 against Section~20 using truncated centers. As a second calculation, \texttt{family/audit48.py} checks all 59 orders with interval logarithms and recomputes both signs from the quadratic coefficient in Section~20 before the off-diagonal terms are combined. It uses the same trial centers. The common positive factors in the slope coefficients and the derivative product may be suppressed, since the block vector then scales by a common factor and the quadratic coefficient retains its sign.
+
+Applying Section~20 with the alternating selections completes the proof. For the prescribed functional use the first four of the five sites in the linear construction of Section~19 instead of the last four of $I$. The first three columns have full rank, the common kernel direction on the four sites is positive by alternating parity, and all four lie above $u$. Thus the proof there applies verbatim to this choice. Keep the fifth mass fixed at this stage and then perform the two-direction cancellation on the same five sites. No other mass on $I$ is changed.
+\end{proof}
+
+Five sites suffice at every stated order. Whether the last five consecutive sites always suffice remains open.
+
+\hd{Minimal numbers of mass changes}
+
+Fix the sites, a starting reciprocal vector $z>0$ and its functional $\mathcal D$ with $H_*$ alone active at a positive finite cutoff. Count a change at $i$ precisely when the final reciprocal differs from $z_i$. Write $K_0=K(z)$ and $q=(K_{\rm final}-K_0)/K_0$. Throughout this section the target is $\mathcal D$ unchanged, $C_3=0$ and $E<0$. The distinction between choosing $q$ and prescribing it is essential.
+
+\begin{theorem}\label{minimum}
+Let $m\ge4$ be even and suppose $C_3(z)\ne0$.
+\begin{enumerate}
+\item Among positive $q$, at most $2\binom{2m}{4}$ values allow the target with at most four changes. For every sufficiently large prescribed $q$, the minimum is exactly five, even if the sites may be chosen after seeing $q$.
+\item If $E(z)<0$ and the positive increase is free to choose, the minimum is exactly four. In fact a four-site solution can be obtained by increasing only reciprocals.
+\end{enumerate}
+For each prescribed functional of Theorem~\ref{realize}, the hypotheses of both parts hold on a relatively open dense subset of its positive fiber with $E<0$.
+\end{theorem}
+
+\begin{proof}
+By Section~12, a displacement $h$ preserves $\mathcal D$ exactly when
+\[
+ \sum_{i\in I}d_i h_i(1,i,i^2)=0 .
+\]
+Any three columns are independent by the Vandermonde determinant and $d_i\ne0$. On each four-element set $S$ the kernel is a line with all entries nonzero. If the linear part $k\cdot h$ of $K$ vanishes on it, no increase is possible. Otherwise there is a unique generator $h_S$ with $k\cdot h_S=K_0$. The only candidate on $S$ at the prescribed increase is $z+qh_S$. Along this line
+\[
+ P_S(q)=C_3(z+qh_S)=c+b_Sq+a_Sq^2,\qquad c=C_3(z).
+\]
+Since $c\ne0$, there are at most two real roots per set. Retain only positive roots with positive final reciprocals and negative final $E$. This is an exact list, allowing duplicates across sets. Theorem~\ref{universal} supplies the upper bound beyond the finite list.
+
+For the second assertion, choose one of the two positive directions of Section~22 whose leading coefficient has sign opposite to $c$. It gives exactly one positive root, simple because the quadratic has opposite signs at zero and at positive infinity. Positivity persists and $E$ strictly decreases. Three changes cannot suffice.
+
+Finally Section~19 supplies a positive starting vector with $E<0$ at any stated functional. Along either of the Section~22 directions the nonzero quadratic coefficient prevents $C_3$ from vanishing identically on any neighborhood in this fiber. Continuity gives relative openness.
+\end{proof}
+
+\paragraph{Scope of the lower bound.}
+If $c=0$, a four-site line can have $P_S\equiv0$; the counting proof then requires a separate check. More precisely, unbounded positive increases with four changes are possible exactly when some normalized line has $P_S\equiv0$, $h_S\ge0$ and either $E(h_S)<0$ or $E(h_S)=0>E(z)$. Indeed infinitely many unbounded increases must use one common support along a subsequence, and positivity and the affine sign condition give the stated tests. The converse follows by taking $q$ large. This is a criterion, not a claim that an exceptional line exists.
+
+\begin{theorem}\label{onset}
+Use the three geometries of orders $4,6,8$ with the midpoint initialization of Theorem~\ref{eight} in each order: start at unit reciprocals and increase the reciprocal at $a_5$ by $(z_F+z_H)/2$. For $q=5$ (final baseline $6K_0$) exactly five changes are necessary and sufficient in each case. The table gives the full count of distinct positive increases attainable with four changes. The extrema of that list are rounded.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & sets tested & feasible $q$ & smallest & largest & count above 5\\\midrule
+4 & 70 & 7 & 0.608689 & 3.777142 & 0\\
+6 & 495 & 62 & 0.000335882 & 41.842424 & 4\\
+8 & 1820 & 214 & 0.0000502658 & 48.200424 & 13\\\bottomrule
+\end{tabular}
+\end{center}
+Restricting to the last five sites and nondecreasing reciprocals, the exact feasible range is $[q_*,\infty)$, where $q_*$ lies respectively in
+\[
+ (3.420084,3.420085),\quad (3.513388,3.513389),\quad (4.009784,4.009785).
+\]
+At $q_*$ the restricted solution uses four changes. Above it the restricted solution is unique and uses all five.
+\end{theorem}
+
+\noindent The computer-assisted proof is in Appendix~\ref{app:exceptionList}.
+
+\par\smallskip The first attainable increase can be smaller when other sites are allowed. In particular the four-site exceptions can occur both below and above it.
+
+\pdfbookmark[0]{Conclusion}{endmatter}\section*{Conclusion}
+The order of the support response can be decided from local interpolation data in a full polynomial space. In the signed moment family the order determines the first balance of scales, whereas quadrature identifies which contacts govern the next transition. The mass count is sharp for a nonzero initial cubic and sufficiently large prescribed increases at fixed $\mathcal D$. The proof leaves two distinct questions open. Can five consecutive sites always be used? What is the smallest admissible increase when the sites can be chosen freely and reciprocals may decrease? The thresholds in Theorem~\ref{onset} impose both a site restriction and a sign restriction.
+
+\clearpage\appendix\pdfbookmark[0]{Computational appendices}{appendices}
+\hd{Interval continuation at orders two, four and six}\label{app:rectangle}
+\begin{proof}[Proof of Theorem~\ref{certified}]
+Use the parameters $x_0,d_0,s,\epsilon$ of Section~16 and the auxiliary multiplier $l$ of Section~14. We describe the interval tests implemented in \texttt{family/box.py}. The input nodes and masses are enclosed as in Sections~5 and 12. All comparisons use integer interval endpoints. Floating-point approximations propose centers only.
+
+\paragraph{Continuation on a rectangle.}
+Start at $(x_0,0)$ with the quadrature of Section~15. The polynomial $N$ has the required number of distinct roots by opposite signs on disjoint intervals. Orthogonality makes the derivative weights zero: each slope cardinal is divisible by $\phi N$ with quotient of degree below $n$. Let $w_0$ be the stationary point enclosed near $u$. Independently allow
+\[
+ |x-x_0|\le d_0,\quad 0\le l\le 2d_0,\quad
+ |w-w_0|\le 10^{-10}.
+\]
+For fixed $w$ follow the segment from the center in the first two coordinates. Write $f_j,g_j$ for the value and slope cardinals on the moving grid. For any fixed polynomial $g$ define
+\[
+ A(g)=-\sum_{L_{\rm light}}\sigma_j v_j g(j),\qquad B_w(g)=v_u g(w).
+\]
+For value weights $\omega_j$ and double nodes $t_j'$ the differential equations are
+\[
+ d\omega_j=s^2\epsilon(A(f_j)\,dx+B_w(f_j)\,dl),\quad
+ dt_j'=\frac{s^2\epsilon}{\omega_j}(A(g_j)\,dx+B_w(g_j)\,dl).
+\]
+They follow by differentiating on fixed polynomials and testing with the current cardinal basis. The Jacobian is nonsingular for separated nodes and nonzero weights. The program takes trial radii from four times the center bounds on total movement, recomputing if necessary. It then requires that the bounds over the entire box be strictly smaller than the trial radii. For example, the node bound is
+$s^2\epsilon d_0(\sup|A(g_j)|+2\sup|B_w(g_j)|)/\inf|\omega_j|$.
+All differences used as denominators exclude zero, all signs persist, and all double nodes remain interior. A first exit is therefore impossible. Local continuation extends to the full segment by compactness; dependence on the parameters is smooth by nonsingularity. This constructs a single continued branch on the rectangle.
+
+\paragraph{Uniform slack checks.}
+Let $Q_0$ be the center interpolant. At each moving double node with displacement bounded by $r_j$, the value and slope data for $Q-Q_0$ have magnitudes at most $M_jr_j^2/2$ and $M_jr_j$, with $M_j$ bounding $|Q_0''|$ on the displacement interval. The simple-site corrections vanish. Interpolating the residual data keeps the bounds small even at the flat contact near one. The code verifies signed curvature at every double node. Near the light maximum it verifies strict concavity on the interval about its center node $z_0$ of radius $(z_0-1)/20$, containing the moving maximum. On the interval about $w_0$ it checks strict convexity and opposite derivative signs at the endpoints, uniformly in the independent parameter $w$.
+
+On the remaining portions of each constraint interval the code removes the known endpoint and heavy double factors of the corresponding slack. The light-node correction contains those factors explicitly. Its quotient is bounded in product form on each subdivision cell. For the remaining polynomial, synthetic division gives the quotient, and the signed Bernstein coefficients must all exceed the correction bound on that cell. Exact divisibility of the full slack follows from interpolation. This proves strict slack away from the prescribed contacts and the neighborhood of the potential new minimum.
+
+\paragraph{Enforcing stationarity.}
+For the following formulas use the inner product
+$\langle b,d\rangle=\sum_j k_j b_jd_j$ over double nodes, with the positive $k_j$ of Section~15. Set $b_j=B_w(g_j)$, $a_j=A(g_j)$, $p_j=g'_j(w)$, $D=Q''(w)>0$ and $\eta=s^2\epsilon l v_u$. Differentiating the quadrature and the interpolation conditions gives
+\[
+ \frac{d}{dw}Q'(w)=D+\eta\langle p,p\rangle>0.
+\]
+Here the total derivative includes the dependence of the grid on $w$. Hence there is a unique stationary choice in the interval. A tighter enclosure follows from the mean value theorem applied to the spatial derivative of $Q$ at fixed grid, using the derivative correction at $w_0$ divided by the uniform lower curvature bound.
+
+Let $S=H_l$ after imposing stationarity and $C=s^2\epsilon^2/(c_*\epsilon^m)$. On $l=0$ we have $S_x=C\langle a,b\rangle$ and $S_l=C\langle b,b\rangle$. For nonnegative $l$ implicit differentiation gives
+\[
+ S_l=C\left(\langle b,b\rangle-
+ \frac{\eta\langle b,p\rangle^2}{D+\eta\langle p,p\rangle}\right)
+ \ge \frac{C\langle b,b\rangle}{1+\eta\langle p,p\rangle/D}.
+\]
+This correction accounts for motion of the minimum. The interval tests give $\eta\langle p,p\rangle/D<10^{-3}$. Write $[X_-,X_+]$ for the enclosure of $S_x$ along $l=0$ and $Y_-$ for the lower bound just obtained on the rectangle. The certificate checks
+\[
+ X_->0,\qquad |S(x_0,0)|<d_0X_-/10,\qquad
+ 2Y_->1.1 X_+ .
+\]
+Thus $S(x,0)$ has precisely one zero, and $S(x,2d_0)>0$ throughout. On the side with negative initial slack there is a unique positive multiplier giving contact. On the other side take $l=0$. The slack tests and the signed quadrature, after subtracting the extra evaluation, prove optimality on both sides. The switch conditions in Section~15 are now verified at this finite displacement.
+
+Finally $x_c\in x_0-S(x_0,0)/[X_-,X_+]$ by the mean value theorem. At $l=0$ the ratio $S_x^2/S_l$ evaluated with interval bounds over the whole segment encloses the actual jump. Outward rounding gives the table. This certificate is local to the stated intervals and input configurations.
+\end{proof}
+
+\hd{Interval continuation at order eight}\label{app:orderEight}
+\begin{proof}[Proof of Theorem~\ref{finiteeight}]
+Apply the rectangle test of Appendix~\ref{app:rectangle} with $d_0=4\cdot10^{-15}$ and the same stationary-point radius $10^{-10}$. The script \texttt{family/finite8.py} first reconstructs the exact-root enclosure of Section~19. It computes $\beta$ again from the node expansion in Section~15. The 17 double nodes are bracketed with radius $10^{-300}$ and the center stationary point near $u$ with radius $10^{-160}$ about binary centers. Strict signs of the value weights, continuation bounds and both global slack tests are checked as in Appendix~\ref{app:rectangle}, using the factored light curvature calculation of Section~17.
+
+The correction $x_c-x_0$ lies between $2.8488\cdot10^{-16}$ and $2.8489\cdot10^{-16}$. The ratio $S_x^2/S_l$ at zero multiplier gives
+\[
+ 188.39057\le10^8(J_c-56)\le188.40025 .
+\]
+Outward rounding gives the claimed bounds. The finite ratio is consistent with the first coefficient of Theorem~\ref{eight}. The box verifies one displacement and makes no uniform remainder assertion.
+\end{proof}
+
+\hd{Enumerating four-site exceptions}\label{app:exceptionList}
+\begin{proof}[Proof of Theorem~\ref{onset}]
+Use $q=(K_{\rm final}-K_0)/K_0$ and the midpoint initializations of Theorem~\ref{onset}. The script \texttt{family/minimal.py} checks the initial signs $c<0$, $E(z)<0$ and strict inactivity of the other rays. For speed it assembles one quadratic polynomial in all reciprocals. To specify this computation, let $Z$ be the polynomial of Section~11, $w_i=\sigma_i a_i$, $\nu=L_b'(b)$ and use $\Phi$ and $[\Phi]_i$ of Section~20. The same cancellation of the slopes of $Y$, now retaining the constant and linear terms, gives
+\begin{align*}
+ C_3(z)={}&B\left(\nu p''(b)/2-p'''(b)/6+Z''(b)/2-\nu Z'(b)\right)-\tau_*E(z)\\
+ &-\tfrac12\sum_{i\in I}\sigma_i w_i^2 z_i Z''(i)\\
+ &+\sum_{i\in I}a_i^3z_i^2
+ \left(\left(\frac1{b-i}-[\Phi]_i\right)\frac{p''(i)}2-\frac{p'''(i)}6\right).
+\end{align*}
+Here $Y(b)=Z'(b)-p''(b)/2$ and $Z$ is linear in $z$. The code cross-checks this expression against the full Hermite formula at the start, at unit increases on both selected directions, and at both ends and the midpoint of the segment for $q=5$.
+
+For every four-site set the normalization denominator, quadratic coefficient and discriminant exclude zero. Each real root is tested for strict positivity, positivity of all final reciprocals and negativity of $E$ by integer intervals. All retained intervals are disjoint within each order and exclude 5. The files \texttt{exceptions4.csv}, \texttt{exceptions6.csv} and \texttt{exceptions8.csv} use one-based positions in the ordered set $I$ and integer bounds in units of $10^{-30}$.
+
+For the restricted problem write $h_-,h_+$ for the normalized generators on the first four and last four of the five sites. They are positive on their supports. They span the two-dimensional kernel there since each has a distinct outer coordinate. Nonnegativity at these two coordinates forces both coefficients to be nonnegative. Thus all possibilities at $q>0$ are exactly
+\[
+ z+q((1-s)h_-+s h_+),\qquad 0\le s\le1.
+\]
+Throughout this segment $E<0$. Write the quadratic coefficient in $q$ as
+$(1-s)^2a_-+2s(1-s)a_{-+}+s^2a_+$. The linear coefficient interpolates $b_-,b_+$. Interval checks give
+\[
+ a_-<0<a_+,\qquad a_{-+}<a_+,\qquad b_-<b_+<0 .
+\]
+Consequently the largest cubic value at fixed $q>0$ occurs uniquely at $s=1$. The first endpoint stays negative. The second endpoint crosses zero at the single positive root
+\[
+ q_*=\frac{-b_++\sqrt{b_+^2-4a_+c}}{2a_+}.
+\]
+Below it there is no solution. Above it opposite endpoint signs force exactly one interior root since the degree in $s$ is at most two. This proves the restricted range and, combined with the exhaustive exclusions, the unrestricted minimum at 5.
+\end{proof}
+
+\hd{Computational materials}
+The companion archive contains the source of this article, the data and the verification programs. The following checks serve different purposes. The proofs in Sections~1--3 do not depend on an enumeration of examples.
+\begin{center}\small
+\begin{tabular}{@{}p{0.26\linewidth}p{0.67\linewidth}@{}}
+\toprule Claim or check & Files in the archive\\\midrule
+Finite test & \texttt{classifier/check.py} checks rational witnesses and rejection certificates. The family examples use \texttt{family/check.py}.\\[3pt]
+Finite switches & \texttt{box.py} and \texttt{finite8.py} in \texttt{family/} implement Appendices~A and B. The second displacement of Section~17 uses \texttt{scale.py}.\\[3pt]
+Five-site construction & In \texttt{family/}, \texttt{bridge.py} verifies the low-order signs. The second evaluation in \texttt{audit48.py} uses the same centers. The large-order constants are checked by \texttt{five48.py}.\\[3pt]
+Four-site exclusions & \texttt{family/minimal.py} generates the three integer-bound CSV files used in Appendix~C.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Regenerating the centers in Section~22.}
+The optional script \texttt{regenerate.py} reads no node files. For $m=4$ start with the alternating interior coordinates $y_0,t_1,y_1,\ldots,t_{m+1},y_{m+1}$ given by $10^{-9}$ times
+\[
+\begin{gathered}
+(176153545,336373429,494863433,592098727,679851399,759252881,\\
+829372869,888929508,936684376,971588958,992856186).
+\end{gathered}
+\]
+For each increment of two in $m$, retain the first two coordinates as initial guesses. Append 1 to the old tail starting at $y_1$, interpolate it linearly on a uniform grid on $[0,1]$, and sample at $k/(2m+1)$ for $0\le k\le 2m$, using the new $m$. Solve for zero successive log-height differences and zero logarithmic derivatives at the $y_j$. Round these proposals to $10^{-15}$ and refine on a $10^{-40}$ grid before passing to the next order. The initial order goes directly to refinement.
+
+Only the integer and interval tests of Section~22 accept a proposal. The solver need not supply error bounds. Of the two block sums at each of the 59 orders, the smallest certified ratio of absolute sum to sum of absolute terms was at least $0.198260$ (first block, $m=4$). For $18\le m\le120$ the corresponding lower bound was $0.230680$. This check reuses the block formula and interval arithmetic of \texttt{bridge.py}.
+
+\paragraph{Replay.}
+Run \texttt{python replay.py} from the unpacked archive for the selected checks listed in the accompanying README. The runner writes only to temporary copies. Decimal output is for orientation. The sign decisions use the comparisons in the programs. Repeating the computations is an internal consistency check and does not constitute independent review.
+
+\paragraph{Authorship and review status.}
+ChatGPT generated most of the manuscript, mathematical arguments and verification code. The reported computational checks are internal. Independent verification remains pending.
+
+\pdfbookmark[0]{References}{refList}\begin{thebibliography}{10}\small
+\bibitem{bc} J. F. Bonnans and R. Cominetti. Perturbed optimization in Banach spaces III: Semi-infinite optimization. \href{https://doi.org/10.1137/S0363012994276883}{SIAM J. Control Optim.} (1996).
+\bibitem{dc} Y. de Castro and F. Gamboa. Exact reconstruction using Beurling minimal extrapolation. \arx{1103.4951}.
+\bibitem{ds} H. Dette and K. Schorning. Complete classes of designs for nonlinear regression models and principal representations of moment spaces. \arx{1306.4872}.
+\bibitem{hau} J. D. Hauenstein, A. Mohammad-Nezhad, T. Tang and T. Terlaky. On computing the nonlinearity interval in parametric semidefinite optimization. \arx{1908.10499}.
+\bibitem{kim} D. S. Kim, T. S. Pham and N. V. Tuyen. On the existence of Pareto solutions for polynomial vector optimization problems. \arx{1611.07108}.
+\bibitem{mt} J. Milnor and C. Tresser. \href{https://www.math.stonybrook.edu/preprints/ims98-9.pdf}{On entropy and monotonicity for real cubic maps}. Appendix A, letter from A. Douady on joint work with P. Sentenac.
+\bibitem{nist} NIST Digital Library of Mathematical Functions. \href{https://dlmf.nist.gov/3.5}{Section 3.5, Quadrature}.
+\bibitem{p1} A. Sadahiro. Linear and quadratic costs of moving the negative support of a signed measure. Companion manuscript submitted to Hexagon, 2612.04529 (2026).
+\bibitem{sre} S. Sremac, H. J. Woerdeman and H. Wolkowicz. Error bounds and singularity degree in semidefinite programming. \arx{1908.04357}.
+\bibitem{ww} G. Wachsmuth and D. Walter. No-gap second-order conditions for minimization problems in spaces of measures. \arx{2403.12001}.
+\end{thebibliography}
+\end{document}
